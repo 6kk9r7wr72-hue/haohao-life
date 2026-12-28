@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798447093_e49e260967ddf8cc9f1915ff0b281cbe","ReservedCode1":"4c8cb175e83163193eb65694b23d9ed414787b5f41e3076bc0fa3bb86cabbc91","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798447093_e49e260967ddf8cc9f1915ff0b281cbe","ReservedCode2":"4c8cb175e83163193eb65694b23d9ed414787b5f41e3076bc0fa3bb86cabbc91"}'>
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798457532_08fe469bb1956200d06f83c17d7e321a","ReservedCode1":"26af11437ee2f0886be23a1772d5ce72d77defa559ab85fe8f55c8c39646b89b","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798457532_08fe469bb1956200d06f83c17d7e321a","ReservedCode2":"26af11437ee2f0886be23a1772d5ce72d77defa559ab85fe8f55c8c39646b89b"}'>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
@@ -223,8 +223,8 @@ img{max-width:100%}
 .hero-stat-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
 .hero-stat strong{display:block;font-size:15px;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .hero-stat span{display:block;font-size:12px;color:#736D5E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.home-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);grid-template-areas:"meals budget" "todos tiny";gap:16px;align-items:start}
-.meal-card{grid-area:meals}.budget-card{grid-area:budget}.tiny-card{grid-area:tiny}.todo-card{grid-area:todos}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);grid-template-areas:"meals todos" "tiny todos";gap:16px;align-items:start}
+.meal-card{grid-area:meals}.tiny-card{grid-area:tiny}.todo-card{grid-area:todos}
 .meal-list{display:flex;flex-direction:column;gap:8px}
 .meal-row{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:18px;background:#F8F4EB;border:1px solid transparent;transition:background .2s,border-color .2s}
 .meal-row:hover{background:#F4EFE4;border-color:var(--line)}
@@ -236,6 +236,19 @@ img{max-width:100%}
 .meal-info strong{font-family:var(--serif);font-size:16.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meal-meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meal-row .btn{flex-shrink:0}
+.meal-group{display:flex;flex-direction:column;gap:6px}
+.meal-group + .meal-group{margin-top:3px}
+.meal-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}
+.meal-group-title{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--sage-700);letter-spacing:.06em;line-height:1.4}
+.meal-group-title span{font-size:14px;line-height:1}
+.meal-group-count{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.meal-options{display:flex;flex-direction:column;gap:7px}
+.meal-options .meal-row{padding:8px 10px;border-radius:15px}
+.meal-options .meal-ico{width:36px;height:36px;border-radius:12px;font-size:18px}
+.meal-options .meal-info strong{font-size:15px}
+.meal-options .meal-meta{font-size:11.5px}
+.meal-row.is-empty .meal-ico{opacity:.62}
+.meal-row.is-empty .meal-info strong{color:#978F80;font-weight:600}
 .budget-card{background:linear-gradient(158deg,#566B4D 0%,#475B40 100%);border-color:rgba(255,255,255,.08);color:#FFFDF8;box-shadow:0 16px 34px rgba(56,74,48,.24);position:relative;overflow:hidden}
 .budget-card::after{content:"";position:absolute;right:-52px;top:-64px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(246,222,177,.24),transparent 68%);pointer-events:none}
 .budget-card .card-head{margin-bottom:4px;position:relative;z-index:1}
@@ -297,10 +310,15 @@ img{max-width:100%}
 .day-head-left{display:flex;align-items:baseline;gap:6px;min-width:0}
 .day-head strong{font-family:var(--serif);font-size:17px;line-height:1.3}
 .day-date{font-size:12px;color:var(--muted);font-weight:600}
-.slot-list{display:flex;flex-direction:column;gap:6px}
-.slot-row{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:7px 8px;border-radius:14px;border:1px solid transparent;background:#F7F2E8;text-align:left;transition:background .2s,border-color .2s}
+.slot-list{display:flex;flex-direction:column;gap:5px}
+.slot-group{display:flex;flex-direction:column;gap:5px}
+.slot-group + .slot-group{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.slot-group-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px}
+.slot-group-head strong{font-size:12px;font-weight:700;color:var(--sage-700);letter-spacing:.05em;line-height:1.4}
+.slot-group-head span{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.slot-row{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:5px 7px;border-radius:13px;border:1px solid transparent;background:#F7F2E8;text-align:left;transition:background .2s,border-color .2s}
 .slot-row:hover{background:#F1EBDD;border-color:#E7DDCC}
-.slot-tag{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#EFE3D0;color:#7A5E3F;flex-shrink:0}
+.slot-tag{width:25px;height:25px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#EFE3D0;color:#7A5E3F;flex-shrink:0}
 .slot-row[data-slot="dinner"] .slot-tag{background:#F6E1D5;color:#95583E}
 .slot-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .slot-main strong{font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -363,6 +381,17 @@ img{max-width:100%}
 .budget-side{display:grid;grid-template-columns:auto auto;gap:3px 10px;font-size:12px;color:#D6E0CD;text-align:right;line-height:1.5}
 .budget-side b{color:#FFFDF8;font-weight:600;font-variant-numeric:tabular-nums}
 .budget-hint{font-size:12.5px;color:#E8EFE1;margin:11px 0 0;line-height:1.6}
+.salary-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;margin-bottom:15px;background:#FFFDF8;border:1px solid var(--line)}
+.salary-copy{flex:1 1 220px;min-width:0}
+.salary-copy h3{font-size:16px;margin:0}
+.salary-copy p:not(.card-kicker){font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.salary-side{flex:0 0 auto;min-width:150px}
+.salary-num{display:flex;align-items:baseline;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.salary-num strong{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:#3F5339}
+.salary-num strong.over{color:#A94E33}
+.salary-num span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.salary-side .progress{height:7px;margin-top:8px}
+@media (max-width:520px){.salary-card{padding:14px 15px}.salary-side{flex:1 1 100%;min-width:0}.salary-num{justify-content:flex-start}}
 .donut-card{padding:20px}
 .donut-card .card-head{margin-bottom:10px}
 .donut-wrap{display:flex;align-items:center;gap:17px}
@@ -699,7 +728,7 @@ img{max-width:100%}
   .mobile-top{display:flex}
   .bottom-nav{display:flex}
   .app-main{padding-top:2px}
-  .home-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"meals" "budget" "tiny" "todos";gap:14px}
+  .home-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"meals" "tiny" "todos";gap:14px}
   .ledger-top{grid-template-columns:minmax(0,1fr)}
   .well-grid{grid-template-columns:minmax(0,1fr)}
   .wellness-bottom{grid-template-columns:minmax(0,1fr)}
@@ -814,6 +843,21 @@ img{max-width:100%}
 @media (max-width:1180px){.trend-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:380px){.chart-card{padding:14px}.chart-stat strong{font-size:19px}}
 
+
+
+/* ---------- 首页：顶部预算概览 ---------- */
+.home-budget-top{margin-bottom:16px;padding:16px 20px}
+.home-budget-top .card-head{margin-bottom:9px}
+.home-budget-top .hbt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;z-index:1;margin-bottom:11px}
+.hbt-item{min-width:0}
+.hbt-item span{display:block;font-size:12px;color:#D6E0CD;line-height:1.5;margin-bottom:2px}
+.hbt-item strong{display:block;font-size:23px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbt-item.remain strong{color:#F6DDB2}
+.hbt-item.remain strong.over{color:#FFC9B4}
+.home-budget-top .progress{position:relative;z-index:1}
+.hbt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;position:relative;z-index:1;font-size:12px;color:#D6E0CD;line-height:1.5}
+.hbt-foot .text-btn{color:#FFF9EE;min-height:34px;font-size:12.5px;padding:0 2px}
+@media (max-width:360px){.home-budget-top{padding:15px}.hbt-item strong{font-size:20px}}
 
 /* ---------- 首页：喝水和运动 ---------- */
 .home-body-card{margin-bottom:16px;padding:20px 22px;background:linear-gradient(135deg,#F3F6EC 0%,#FBF6EC 100%);border-color:rgba(94,115,84,.16)}
@@ -1177,13 +1221,13 @@ function createSeed() {
   ];
 
   const weekMenu = {
-    0: { breakfast: 'r3', dinner: 'r6' },
-    1: { breakfast: 'r2', dinner: 'r9' },
-    2: { breakfast: 'r1', dinner: 'r8' },
-    3: { breakfast: 'r3', dinner: 'r5' },
-    4: { breakfast: 'r2', dinner: 'r6' },
-    5: { breakfast: 'r1', dinner: 'r7' },
-    6: { breakfast: 'r3', dinner: 'r9' }
+    0: { breakfast: ['r3', 'r2'], dinner: ['r6', 'r5', 'r4'] },
+    1: { breakfast: ['r2', 'r10'], dinner: ['r9', 'r8', 'r5'] },
+    2: { breakfast: ['r1', 'r3'], dinner: ['r8', 'r12', 'r11'] },
+    3: { breakfast: ['r3', 'r2'], dinner: ['r5', 'r7', 'r12'] },
+    4: { breakfast: ['r2', 'r10'], dinner: ['r6', 'r5', 'r11'] },
+    5: { breakfast: ['r1', 'r3'], dinner: ['r7', 'r8', 'r5'] },
+    6: { breakfast: ['r3', 'r2'], dinner: ['r9', 'r12', 'r5'] }
   };
 
   const shopping = [
@@ -1359,6 +1403,13 @@ function createEmptyState() {
 }
 
 /* ---------- 读取、规整与保存 ---------- */
+const MEAL_SLOT_COUNTS = { breakfast: 2, dinner: 3 };
+function mealSlotIds(dayMenu, slot) {
+  const n = MEAL_SLOT_COUNTS[slot] || 1;
+  const v = dayMenu && dayMenu[slot];
+  const arr = Array.isArray(v) ? v : (v ? [v] : []);
+  return Array.from({ length: n }, (_, i) => arr[i] || '');
+}
 let storageOk = true;
 function normalizeState(s) {
   if (!s || typeof s !== 'object' || s.version !== APP_VERSION) return createSeed();
@@ -1366,7 +1417,12 @@ function normalizeState(s) {
   s.budgets = s.budgets && typeof s.budgets === 'object' ? s.budgets : {};
   s.recipes = Array.isArray(s.recipes) ? s.recipes : [];
   s.weekMenu = s.weekMenu && typeof s.weekMenu === 'object' ? s.weekMenu : {};
-  Object.keys(s.weekMenu).forEach(k => { if (s.weekMenu[k] && typeof s.weekMenu[k] === 'object') delete s.weekMenu[k].lunch; });
+  Object.keys(s.weekMenu).forEach(k => {
+    const day = s.weekMenu[k];
+    if (!day || typeof day !== 'object') { delete s.weekMenu[k]; return; }
+    delete day.lunch;
+    ['breakfast', 'dinner'].forEach(slot => { day[slot] = mealSlotIds(day, slot); });
+  });
   s.shopping = Array.isArray(s.shopping) ? s.shopping : [];
   s.ledger = s.ledger && Array.isArray(s.ledger.records) ? s.ledger : { records: [] };
   s.chores = Array.isArray(s.chores) ? s.chores : [];
@@ -1506,6 +1562,12 @@ function getBudget(ym = currentMonthKey()) {
   const v = state.budgets[ym];
   return Number.isFinite(Number(v)) ? Number(v) : DEFAULT_BUDGET;
 }
+function monthSalary(ym) {
+  return state.ledger.records.reduce((sum, r) => {
+    if (!String(r.date || '').startsWith(ym) || r.type !== 'income' || r.category !== '工资') return sum;
+    return sum + (Number(r.amount) || 0);
+  }, 0);
+}
 function monthTotals(ym) {
   let expense = 0, income = 0;
   const byCat = {};
@@ -1523,7 +1585,7 @@ function monthTotals(ym) {
 function recipeById(id) { return state.recipes.find(r => r.id === id) || null; }
 function recipeForSlot(slot) {
   const day = state.weekMenu[weekdayIdx(todayDate())] || {};
-  return recipeById(day[slot]);
+  return mealSlotIds(day, slot).map(recipeById).filter(Boolean);
 }
 function fridgeStatus(item) {
   const d = daysUntil(item.expiryDate);
@@ -1690,14 +1752,18 @@ PAGE_RENDERERS.home = function renderHome() {
   const exerciseType = wd.exerciseType || '散步';
   const homeDrops = Array.from({ length: 8 }, (_, i) => `<svg class="icon${i < Math.min(waterNow, 8) ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"></use></svg>`).join('');
   const mealSlots = [
-    { key: 'breakfast', label: '早餐', ico: '🥣' },
-    { key: 'dinner', label: '晚餐', ico: '🍲' }
+    { key: 'breakfast', label: '早餐', ico: '🥣', icons: ['🥣', '🍳'] },
+    { key: 'dinner', label: '晚餐', ico: '🍲', icons: ['🍲', '🥗', '🍚'] }
   ];
   const heroArt = `<svg class="hero-art" viewBox="0 0 320 220" aria-hidden="true"><circle cx="250" cy="54" r="36" fill="#F2C983" opacity=".75"/><ellipse cx="150" cy="200" rx="132" ry="16" fill="#D9C9AE" opacity=".45"/><path d="M44 122h168c0 48-36 78-84 78S44 170 44 122Z" fill="#FFFDF8"/><path d="M54 132h148" stroke="#E9DFCC" stroke-width="5" stroke-linecap="round"/><path d="M92 108c-10-18 10-24 0-42M128 104c-10-18 10-24 0-42M164 108c-10-18 10-24 0-42" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/><path d="M62 176c24 18 58 24 94 22" stroke="#D3DEC9" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/><g><path d="M246 188c0-44 18-72 50-82" stroke="#6F8A64" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M270 142c-22-4-30-20-26-36 18 2 28 14 26 36Z" fill="#8FA882"/><path d="M284 122c20-8 28-24 22-40-16 6-24 20-22 40Z" fill="#A9BE9B"/><path d="M258 162c-18-2-28-14-26-28 14 2 24 12 26 28Z" fill="#B7C8A8"/></g><g fill="#FFF9EE"><circle cx="216" cy="60" r="4"/><circle cx="284" cy="96" r="3"/><circle cx="200" cy="36" r="2.5"/></g></svg>`;
 
   const mealRows = mealSlots.map(s => {
-    const r = recipeById(dayMenu[s.key]);
-    return `<div class="meal-row"><div class="meal-ico" aria-hidden="true">${s.ico}</div><div class="meal-info"><span class="meal-label">${s.label}</span><strong>${r ? esc(r.name) : '还没安排'}</strong><span class="meal-meta">${r ? `${esc(r.category)} · ${r.time} 分钟 · ${esc(r.difficulty)}` : '点右侧按钮，去本周菜单选一道'}</span></div>${r ? `<button type="button" class="btn btn-soft btn-sm" data-action="home-swap-meal" data-slot="${s.key}" aria-label="换一道${s.label}">换一道</button>` : `<button type="button" class="btn btn-soft btn-sm" data-action="nav" data-go="meals">去安排</button>`}</div>`;
+    const ids = mealSlotIds(dayMenu, s.key);
+    const options = ids.map((id, i) => {
+      const r = recipeById(id);
+      return `<div class="meal-row${r ? '' : ' is-empty'}"><div class="meal-ico" aria-hidden="true">${s.icons[i] || s.ico}</div><div class="meal-info"><strong>${r ? esc(r.name) : '还没安排'}</strong><span class="meal-meta">${r ? `${esc(r.category)} · ${r.time} 分钟 · ${esc(r.difficulty)}` : '点右侧按钮选一道'}</span></div>${r ? `<button type="button" class="btn btn-soft btn-sm" data-action="home-swap-meal" data-slot="${s.key}" data-idx="${i}" aria-label="换一道${s.label}第${i + 1}道">换一道</button>` : `<button type="button" class="btn btn-soft btn-sm" data-action="home-meal-pick" data-slot="${s.key}" data-idx="${i}" aria-label="安排${s.label}第${i + 1}道">去安排</button>`}</div>`;
+    }).join('');
+    return `<div class="meal-group"><div class="meal-group-head"><span class="meal-group-title"><span aria-hidden="true">${s.ico}</span>${s.label}</span><span class="meal-group-count">${MEAL_SLOT_COUNTS[s.key]} 个选项</span></div><div class="meal-options">${options}</div></div>`;
   }).join('');
 
   const tinyRows = state.tiny.items.map(it => `<button type="button" class="tiny-row${it.done ? ' done' : ''}" data-action="home-toggle-tiny" data-id="${it.id}" aria-pressed="${it.done}"><span class="tick">${icon('check')}</span><span class="tiny-text">${esc(it.text)}</span></button>`).join('');
@@ -1706,6 +1772,19 @@ PAGE_RENDERERS.home = function renderHome() {
   const restockRows = visibleRestock.map(td => `<div class="todo-row"><span class="todo-ico restock" aria-hidden="true">${icon(td.icon)}</span><div class="todo-info"><strong>${esc(td.title)}</strong><span>${esc(td.meta)}</span></div><button type="button" class="btn btn-soft btn-sm" data-action="todo-action" data-kind="${td.kind}" data-id="${td.id}">${td.action}</button></div>`).join('');
 
   return `
+  <section class="card budget-card home-budget-top" aria-labelledby="homeTopBudgetTitle">
+    <div class="card-head">
+      <div><p class="card-kicker">${t.getMonth() + 1} 月 · MONTHLY BUDGET</p><h3 id="homeTopBudgetTitle">${t.getMonth() + 1} 月预算</h3></div>
+      <button type="button" class="icon-btn" data-action="ledger-budget-edit" aria-label="调整本月预算">${icon('edit')}</button>
+    </div>
+    <div class="hbt-grid">
+      <div class="hbt-item"><span>本月预算</span><strong>${money(budget)}</strong></div>
+      <div class="hbt-item remain"><span>${remain >= 0 ? '预算剩余' : '预算已超支'}</span><strong class="${remain < 0 ? 'over' : ''}">${remain < 0 ? '-' : ''}${money(Math.abs(remain))}</strong></div>
+    </div>
+    <div class="progress light${remain < 0 ? ' danger' : ''}" role="progressbar" aria-label="预算使用进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct(totals.expense, budget))}"><span style="width:${pct(totals.expense, budget)}%"></span></div>
+    <div class="hbt-foot"><span>已花 ${money(totals.expense)} · 这个月还剩 ${leftDays} 天</span><button type="button" class="text-btn" data-action="nav" data-go="ledger">去记账${icon('arrowR')}</button></div>
+  </section>
+
   <section class="hero" data-hero>
     <div class="hero-copy">
       <div class="hero-date">${icon('calendar')}${t.getFullYear()}年${fmtCN(t, { week: true })}</div>
@@ -1751,19 +1830,6 @@ PAGE_RENDERERS.home = function renderHome() {
       <div class="meal-list">${mealRows}</div>
     </section>
 
-    <section class="card budget-card" aria-labelledby="homeBudgetTitle">
-      <div class="card-head">
-        <div><p class="card-kicker">${t.getMonth() + 1} 月 · MONTHLY BUDGET</p><h3 id="homeBudgetTitle">${t.getMonth() + 1} 月预算</h3></div>
-        <button type="button" class="icon-btn" data-action="ledger-budget-edit" aria-label="调整本月预算">${icon('edit')}</button>
-      </div>
-      <p class="budget-label">${remain >= 0 ? '本月还能花' : '本月已超支'}</p>
-      <div class="budget-big">${money(Math.abs(remain))}</div>
-      <div class="progress light${remain < 0 ? ' danger' : ''}" role="progressbar" aria-label="预算使用进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct(totals.expense, budget))}"><span style="width:${pct(totals.expense, budget)}%"></span></div>
-      <div class="budget-meta"><span>已花 ${money(totals.expense)}</span><span>预算 ${money(budget)}</span></div>
-      <div class="budget-foot">${remain >= 0 ? `这个月还剩 ${leftDays} 天，日均还能花 ${money(remain / leftDays)}。` : `已经超出预算 ${money(-remain)}，接下来慢一点花，没关系的。`}</div>
-      <button type="button" class="btn btn-block" data-action="nav" data-go="ledger">去记一笔${icon('arrowR')}</button>
-    </section>
-
     <section class="card tiny-card" aria-labelledby="homeTinyTitle">
       <div class="card-head">
         <div><p class="card-kicker">THREE LITTLE THINGS</p><h3 id="homeTinyTitle">三件生活小事</h3></div>
@@ -1791,16 +1857,20 @@ PAGE_RENDERERS.home = function renderHome() {
 function renderWeekTab() {
   const dates = weekDates();
   const today = todayStr();
-  const slots = [{ key: 'breakfast', tag: '早', label: '早餐' }, { key: 'dinner', tag: '晚', label: '晚餐' }];
+  const slots = [{ key: 'breakfast', tag: '早', label: '早餐', ico: '🥣' }, { key: 'dinner', tag: '晚', label: '晚餐', ico: '🍲' }];
   const cards = dates.map((d, idx) => {
     const ds = ymd(d);
     const isToday = ds === today;
     const menu = state.weekMenu[idx] || {};
-    const rows = slots.map(s => {
-      const r = recipeById(menu[s.key]);
-      return `<button type="button" class="slot-row" data-action="meal-slot-open" data-day="${idx}" data-slot="${s.key}" aria-label="${DAY_NAMES[idx]}${s.label}：${r ? esc(r.name) : '未安排'}，点击${r ? '更换' : '安排'}"><span class="slot-tag">${s.tag}</span><span class="slot-main"><strong class="${r ? '' : 'empty'}">${r ? esc(r.name) : '点一下安排'}</strong><small>${r ? `${esc(r.category)} · ${r.time} 分钟` : '还没想好吃什么'}</small></span><span class="slot-edit">${icon('edit')}</span></button>`;
+    const groups = slots.map(s => {
+      const ids = mealSlotIds(menu, s.key);
+      const rows = ids.map((id, i) => {
+        const r = recipeById(id);
+        return `<button type="button" class="slot-row" data-action="meal-slot-open" data-day="${idx}" data-slot="${s.key}" data-idx="${i}" aria-label="${DAY_NAMES[idx]}${s.label}第${i + 1}道：${r ? esc(r.name) : '未安排'}，点击${r ? '更换' : '安排'}"><span class="slot-tag">${i + 1}</span><span class="slot-main"><strong class="${r ? '' : 'empty'}">${r ? esc(r.name) : '点一下安排'}</strong><small>${r ? `${esc(r.category)} · ${r.time} 分钟` : '还没想好吃什么'}</small></span><span class="slot-edit">${icon('edit')}</span></button>`;
+      }).join('');
+      return `<div class="slot-group"><div class="slot-group-head"><strong>${s.ico} ${s.label}</strong><span>${MEAL_SLOT_COUNTS[s.key]} 个选项</span></div><div class="slot-list">${rows}</div></div>`;
     }).join('');
-    return `<article class="card day-card${isToday ? ' today' : ''}"><div class="day-head"><div class="day-head-left"><strong>${DAY_NAMES[idx]}</strong><span class="day-date">${fmtShort(ds)}</span></div>${isToday ? '<span class="pill sage">今天</span>' : ''}</div><div class="slot-list">${rows}</div></article>`;
+    return `<article class="card day-card${isToday ? ' today' : ''}"><div class="day-head"><div class="day-head-left"><strong>${DAY_NAMES[idx]}</strong><span class="day-date">${fmtShort(ds)}</span></div>${isToday ? '<span class="pill sage">今天</span>' : ''}</div><div class="slot-list">${groups}</div></article>`;
   }).join('');
   return `<div class="week-toolbar"><div class="week-range">${icon('calendar')}<span>${fmtCN(dates[0])} — ${fmtCN(dates[6])}</span></div><div class="page-actions"><button type="button" class="btn btn-soft btn-sm" data-action="shopping-generate">${icon('cart')}从菜单生成购物清单</button></div></div><div class="week-grid">${cards}</div>`;
 }
@@ -1845,7 +1915,7 @@ PAGE_RENDERERS.meals = function renderMeals() {
   if (ui.mealTab === 'week') body = renderWeekTab();
   else if (ui.mealTab === 'recipes') body = renderRecipesTab();
   else body = renderShoppingTab();
-  return `<header class="page-head"><div class="page-head-copy"><p class="eyebrow">MEAL PLAN</p><h2 class="page-title">今天吃什么</h2><p class="page-sub">把一周的饭菜安排好，买菜和做饭都会轻松一点。点任意一餐，就能换一道菜。</p></div><div class="page-actions"><button type="button" class="btn btn-primary" data-action="recipe-add">${icon('plus')}新增菜谱</button></div></header><div class="tabs" role="tablist" aria-label="今天吃什么分区">${tabs.map(t => `<button type="button" role="tab" aria-selected="${ui.mealTab === t.key}" class="tab${ui.mealTab === t.key ? ' active' : ''}" data-action="meal-tab" data-tab="${t.key}">${icon(t.ico)}${t.label}${t.badge ? `<span class="badge">${t.badge}</span>` : ''}</button>`).join('')}</div>${body}`;
+  return `<header class="page-head"><div class="page-head-copy"><p class="eyebrow">MEAL PLAN</p><h2 class="page-title">今天吃什么</h2><p class="page-sub">把一周的饭菜安排好，买菜和做饭都会轻松一点。早餐预留 2 个选项，晚餐预留 3 个选项，点任意一道就能安排或更换。</p></div><div class="page-actions"><button type="button" class="btn btn-primary" data-action="recipe-add">${icon('plus')}新增菜谱</button></div></header><div class="tabs" role="tablist" aria-label="今天吃什么分区">${tabs.map(t => `<button type="button" role="tab" aria-selected="${ui.mealTab === t.key}" class="tab${ui.mealTab === t.key ? ' active' : ''}" data-action="meal-tab" data-tab="${t.key}">${icon(t.ico)}${t.label}${t.badge ? `<span class="badge">${t.badge}</span>` : ''}</button>`).join('')}</div>${body}`;
 };
 function applyRecipeFilters() {
   const grid = document.getElementById('recipeGrid');
@@ -1883,6 +1953,9 @@ PAGE_RENDERERS.ledger = function renderLedger() {
   const totals = monthTotals(ym);
   const budget = getBudget(ym);
   const remain = budget - totals.expense;
+  const salary = monthSalary(ym);
+  const hasSalary = salary > 0;
+  const salaryLeft = salary - totals.expense;
   const monthRecords = state.ledger.records.filter(r => String(r.date || '').startsWith(ym));
   const catEntries = Object.entries(totals.byCat).sort((a, b) => b[1] - a[1]);
   const topCats = catEntries.slice(0, 5);
@@ -1915,6 +1988,13 @@ PAGE_RENDERERS.ledger = function renderLedger() {
     <section class="card budget-panel" aria-labelledby="ledgerBudgetTitle"><div class="card-head"><div><p class="card-kicker">MONTHLY BUDGET</p><h3 id="ledgerBudgetTitle">${monthLabel(ym)}预算</h3></div><button type="button" class="btn btn-on-dark" data-action="ledger-budget-edit">调整预算</button></div><div class="budget-line"><div class="budget-line-main"><span>${remain >= 0 ? '剩余预算' : '超出预算'}</span><strong>${money(Math.abs(remain))}</strong></div><div class="budget-side"><span>已支出</span><b>${money(totals.expense)}</b><span>收入</span><b>${money(totals.income)}</b></div></div><div class="progress light${remain < 0 ? ' danger' : ''}" role="progressbar" aria-label="预算使用进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct(totals.expense, budget))}"><span style="width:${pct(totals.expense, budget)}%"></span></div><p class="budget-hint">${remain >= 0 ? `预算已经用了 ${Math.round(pct(totals.expense, budget))}%，按自己的节奏花就好。` : `这个月比预算多花了 ${money(-remain)}，下个月把预算调一调，或者从小处省一点。`}</p></section>
     <section class="card donut-card" aria-labelledby="donutTitle"><div class="card-head"><h3 id="donutTitle">花在哪儿了</h3><span class="muted">支出分类</span></div><div class="donut-wrap"><div class="donut" style="background:${donutStyle(totals.byCat, totals.expense)}" role="img" aria-label="支出分类环形图"><div class="donut-hole"><span>总支出</span><strong>${money(totals.expense)}</strong></div></div><div class="legend">${legend}</div></div></section>
   </div>
+  <section class="card salary-card" aria-labelledby="salaryTitle">
+    <div class="salary-copy"><p class="card-kicker">SALARY LEFT</p><h3 id="salaryTitle">${monthLabel(ym)}工资剩余</h3><p>${hasSalary ? `工资收入 ${money(salary)} − 本月支出 ${money(totals.expense)}` : '本月还没有记“工资”收入，记一笔工资后这里会自动计算。'}</p></div>
+    <div class="salary-side">
+      <div class="salary-num"><strong class="${hasSalary && salaryLeft < 0 ? 'over' : ''}">${hasSalary ? `${salaryLeft < 0 ? '-' : ''}${money(Math.abs(salaryLeft))}` : '--'}</strong><span>${hasSalary ? (salaryLeft < 0 ? '工资已花超' : '工资还没花完') : '待记工资'}</span></div>
+      <div class="progress${hasSalary && salaryLeft < 0 ? ' danger' : ''}" role="progressbar" aria-label="工资使用进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${hasSalary ? Math.round(pct(totals.expense, salary)) : 0}"><span style="width:${hasSalary ? pct(totals.expense, salary) : 0}%"></span></div>
+    </div>
+  </section>
   <div class="ledger-bar"><div class="month-switch"><button type="button" class="icon-btn" data-action="ledger-month" data-delta="-1" aria-label="上个月">${icon('chevL')}</button><strong>${monthLabel(ym)}</strong><button type="button" class="icon-btn" data-action="ledger-month" data-delta="1" aria-label="下个月">${icon('chevR')}</button></div><div class="ledger-filters"><div class="chip-row" role="group" aria-label="收支类型">${typeChips.map(c => `<button type="button" class="chip${ui.ledgerType === c.k ? ' active' : ''}" data-action="ledger-type" data-type="${c.k}">${c.l}</button>`).join('')}</div><select class="select" id="ledgerCatSelect" aria-label="按分类筛选">${catOptions.map(c => `<option value="${c}"${ui.ledgerCat === c ? ' selected' : ''}>${c === 'all' ? '全部分类' : esc(c)}</option>`).join('')}</select></div></div>
   ${recordsHtml}`;
 };
@@ -2282,18 +2362,22 @@ function toggleTiny(id) {
   save(); renderApp();
   if (state.tiny.items.every(x => x.done)) showToast('今天的三件小事都完成啦，给自己一个抱抱', 'sparkles');
 }
-function swapHomeMeal(slot) {
-  const idx = weekdayIdx(todayDate());
-  if (!state.weekMenu[idx]) state.weekMenu[idx] = {};
-  const cur = state.weekMenu[idx][slot];
+function swapHomeMeal(slot, idx = 0) {
+  const dayIdx = weekdayIdx(todayDate());
+  if (!state.weekMenu[dayIdx]) state.weekMenu[dayIdx] = {};
+  const arr = mealSlotIds(state.weekMenu[dayIdx], slot);
+  const cur = arr[idx] || '';
   if (state.recipes.length < 2) { showToast('至少要有两道菜，才能换着吃呀', 'leaf'); return; }
+  const used = new Set(arr.filter((x, i) => i !== idx && x));
   const pref = { breakfast: ['早餐', '主食', '甜品', '快手菜'], dinner: ['汤羹', '快手菜', '轻食', '主食'] };
-  let pool = state.recipes.filter(r => r.id !== cur && pref[slot].includes(r.category));
+  let pool = state.recipes.filter(r => r.id !== cur && !used.has(r.id) && pref[slot].includes(r.category));
+  if (!pool.length) pool = state.recipes.filter(r => r.id !== cur && !used.has(r.id));
   if (!pool.length) pool = state.recipes.filter(r => r.id !== cur);
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  state.weekMenu[idx][slot] = pick.id;
+  arr[idx] = pick.id;
+  state.weekMenu[dayIdx][slot] = arr;
   save(); renderApp();
-  showToast(`${slot === 'breakfast' ? '早餐' : '晚餐'}换成「${pick.name}」啦`);
+  showToast(`${slot === 'breakfast' ? '早餐' : '晚餐'}第 ${idx + 1} 道换成「${pick.name}」啦`);
 }
 
 /* ---------- 今天吃什么 ---------- */
@@ -2329,19 +2413,19 @@ function deleteRecipe(id) {
   const r = recipeById(id); if (!r) return;
   openConfirm({ emoji: '🍳', title: `删除「${r.name}」？`, message: '删除后，本周菜单里用到这道菜的餐次会变成“还没安排”，但已经生成的购物清单会保留。', confirmText: '删除菜谱', onConfirm: () => {
     state.recipes = state.recipes.filter(x => x.id !== id);
-    Object.keys(state.weekMenu).forEach(k => { ['breakfast', 'dinner'].forEach(s => { if (state.weekMenu[k][s] === id) delete state.weekMenu[k][s]; }); });
+    Object.keys(state.weekMenu).forEach(k => { ['breakfast', 'dinner'].forEach(s => { state.weekMenu[k][s] = mealSlotIds(state.weekMenu[k], s).map(x => x === id ? '' : x); }); });
     save(); renderApp(); showToast('菜谱已删除', 'trash');
   } });
 }
-function openSlotPicker(dayIdx, slot) {
+function openSlotPicker(dayIdx, slot, idx = 0) {
   const slotLabel = { breakfast: '早餐', dinner: '晚餐' }[slot] || '这一餐';
-  const current = (state.weekMenu[dayIdx] || {})[slot] || '';
+  const current = mealSlotIds(state.weekMenu[dayIdx] || {}, slot)[idx] || '';
   const cats = ['全部', ...RECIPE_CATS];
   const listHtml = state.recipes.map(r => {
     const search = `${r.name} ${r.category} ${(r.ingredients || []).map(i => i.name).join(' ')}`.toLowerCase();
-    return `<button type="button" class="picker-item${r.id === current ? ' current' : ''}" data-action="meal-pick" data-day="${dayIdx}" data-slot="${slot}" data-id="${r.id}" data-cat="${esc(r.category)}" data-name="${esc(search)}"><span class="picker-ico" aria-hidden="true">${RECIPE_EMOJI[r.category] || '🍽️'}</span><span class="picker-main"><strong>${esc(r.name)}</strong><span>${esc(r.category)} · ${Number(r.time) || 0} 分钟 · ${esc(r.difficulty || '简单')}</span></span>${r.id === current ? '<span class="pill sage">当前</span>' : ''}</button>`;
+    return `<button type="button" class="picker-item${r.id === current ? ' current' : ''}" data-action="meal-pick" data-day="${dayIdx}" data-slot="${slot}" data-idx="${idx}" data-id="${r.id}" data-cat="${esc(r.category)}" data-name="${esc(search)}"><span class="picker-ico" aria-hidden="true">${RECIPE_EMOJI[r.category] || '🍽️'}</span><span class="picker-main"><strong>${esc(r.name)}</strong><span>${esc(r.category)} · ${Number(r.time) || 0} 分钟 · ${esc(r.difficulty || '简单')}</span></span>${r.id === current ? '<span class="pill sage">当前</span>' : ''}</button>`;
   }).join('');
-  openModal(`${modalHead(`安排 ${DAY_NAMES[dayIdx]} · ${slotLabel}`, '选一道想吃的。没有合适的？可以先去菜谱库新增一道。')}<div class="search-box" style="margin-bottom:9px">${icon('search')}<input class="input" id="pickerSearch" type="search" placeholder="搜菜名或食材" aria-label="搜索要安排的菜"></div><div class="chip-row" id="pickerChips" role="group" aria-label="菜谱分类">${cats.map(c => `<button type="button" class="chip${c === '全部' ? ' active' : ''}" data-pick-cat="${esc(c)}">${c === '全部' ? '全部' : `${RECIPE_EMOJI[c] || ''} ${c}`}</button>`).join('')}</div><div class="picker-list" id="pickerList">${listHtml || '<div class="picker-empty">菜谱库还是空的，先新增一道菜吧。</div>'}<div class="picker-empty" id="pickerEmpty" hidden>没有找到合适的菜，换个关键词试试。</div></div>${current ? `<div class="modal-actions"><button type="button" class="btn btn-ghost" data-action="meal-clear" data-day="${dayIdx}" data-slot="${slot}">${icon('trash')}清空这一餐</button></div>` : ''}`, { label: `安排${slotLabel}` });
+  openModal(`${modalHead(`安排 ${DAY_NAMES[dayIdx]} · ${slotLabel}第 ${idx + 1} 道`, '选一道想吃的。没有合适的？可以先去菜谱库新增一道。')}<div class="search-box" style="margin-bottom:9px">${icon('search')}<input class="input" id="pickerSearch" type="search" placeholder="搜菜名或食材" aria-label="搜索要安排的菜"></div><div class="chip-row" id="pickerChips" role="group" aria-label="菜谱分类">${cats.map(c => `<button type="button" class="chip${c === '全部' ? ' active' : ''}" data-pick-cat="${esc(c)}">${c === '全部' ? '全部' : `${RECIPE_EMOJI[c] || ''} ${c}`}</button>`).join('')}</div><div class="picker-list" id="pickerList">${listHtml || '<div class="picker-empty">菜谱库还是空的，先新增一道菜吧。</div>'}<div class="picker-empty" id="pickerEmpty" hidden>没有找到合适的菜，换个关键词试试。</div></div>${current ? `<div class="modal-actions"><button type="button" class="btn btn-ghost" data-action="meal-clear" data-day="${dayIdx}" data-slot="${slot}" data-idx="${idx}">${icon('trash')}清空这一道</button></div>` : ''}`, { label: `安排${slotLabel}` });
   let cat = '全部';
   const search = document.getElementById('pickerSearch');
   const apply = () => {
@@ -2362,29 +2446,37 @@ function openSlotPicker(dayIdx, slot) {
     apply();
   });
 }
-function pickMeal(day, slot, id) {
+function pickMeal(day, slot, idx, id) {
   if (!state.weekMenu[day]) state.weekMenu[day] = {};
-  state.weekMenu[day][slot] = id;
+  const arr = mealSlotIds(state.weekMenu[day], slot);
+  arr[idx] = id;
+  state.weekMenu[day][slot] = arr;
   save(); closeModal(); renderApp();
   const r = recipeById(id);
-  showToast(`${DAY_NAMES[day]}${slot === 'breakfast' ? '早餐' : '晚餐'}安排成「${r ? r.name : ''}」`);
+  showToast(`${DAY_NAMES[day]}${slot === 'breakfast' ? '早餐' : '晚餐'}第 ${idx + 1} 道安排成「${r ? r.name : ''}」`);
 }
-function clearMeal(day, slot) {
-  if (state.weekMenu[day]) delete state.weekMenu[day][slot];
-  save(); closeModal(); renderApp(); showToast('这一餐先空着，想吃的时候再来安排');
+function clearMeal(day, slot, idx) {
+  if (state.weekMenu[day]) {
+    const arr = mealSlotIds(state.weekMenu[day], slot);
+    arr[idx] = '';
+    state.weekMenu[day][slot] = arr;
+  }
+  save(); closeModal(); renderApp(); showToast('这一道先空着，想吃的时候再来安排');
 }
 function generateShopping() {
   const existing = new Set(state.shopping.map(s => s.name.trim()));
   const added = [];
   Object.keys(state.weekMenu).forEach(day => {
     ['breakfast', 'dinner'].forEach(slot => {
-      const r = recipeById((state.weekMenu[day] || {})[slot]);
-      if (!r) return;
-      (r.ingredients || []).forEach(ing => {
-        const name = String(ing.name || '').trim();
-        if (!name || existing.has(name)) return;
-        existing.add(name);
-        added.push({ id: uid('s'), name, amount: ing.amount || '适量', category: inferShopCat(name), checked: false });
+      mealSlotIds(state.weekMenu[day] || {}, slot).forEach(id => {
+        const r = recipeById(id);
+        if (!r) return;
+        (r.ingredients || []).forEach(ing => {
+          const name = String(ing.name || '').trim();
+          if (!name || existing.has(name)) return;
+          existing.add(name);
+          added.push({ id: uid('s'), name, amount: ing.amount || '适量', category: inferShopCat(name), checked: false });
+        });
       });
     });
   });
@@ -2812,7 +2904,8 @@ const ACTIONS = {
   'modal-backdrop': (el, e) => { if (e.target === el) closeModal(); },
   'confirm-yes': () => { const fn = pendingConfirm; pendingConfirm = null; closeModal(); if (fn) fn(); },
 
-  'home-swap-meal': el => swapHomeMeal(el.dataset.slot),
+  'home-swap-meal': el => swapHomeMeal(el.dataset.slot, Number(el.dataset.idx) || 0),
+  'home-meal-pick': el => openSlotPicker(weekdayIdx(todayDate()), el.dataset.slot, Number(el.dataset.idx) || 0),
   'home-toggle-tiny': el => toggleTiny(el.dataset.id),
   'home-edit-tiny': () => openTinyEdit(),
   'todo-action': el => {
@@ -2834,9 +2927,9 @@ const ACTIONS = {
   'recipe-add': () => openRecipeModal(),
   'recipe-edit': el => { const r = recipeById(el.dataset.id); if (r) openRecipeModal(r); },
   'recipe-delete': el => deleteRecipe(el.dataset.id),
-  'meal-slot-open': el => openSlotPicker(Number(el.dataset.day), el.dataset.slot),
-  'meal-pick': el => pickMeal(Number(el.dataset.day), el.dataset.slot, el.dataset.id),
-  'meal-clear': el => clearMeal(Number(el.dataset.day), el.dataset.slot),
+  'meal-slot-open': el => openSlotPicker(Number(el.dataset.day), el.dataset.slot, Number(el.dataset.idx) || 0),
+  'meal-pick': el => pickMeal(Number(el.dataset.day), el.dataset.slot, Number(el.dataset.idx) || 0, el.dataset.id),
+  'meal-clear': el => clearMeal(Number(el.dataset.day), el.dataset.slot, Number(el.dataset.idx) || 0),
   'shopping-generate': () => generateShopping(),
   'shopping-filter': el => { ui.shoppingFilter = el.dataset.filter; renderApp(); },
   'shopping-toggle': el => {
