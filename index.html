@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798440685_4f71327adf37fae3ec4e37d66376114a","ReservedCode1":"148ef6f7410f6c2100dec67facf8c611254cd6ebcf525d4e3b15600f981b2369","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798440685_4f71327adf37fae3ec4e37d66376114a","ReservedCode2":"148ef6f7410f6c2100dec67facf8c611254cd6ebcf525d4e3b15600f981b2369"}'>
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798447093_e49e260967ddf8cc9f1915ff0b281cbe","ReservedCode1":"4c8cb175e83163193eb65694b23d9ed414787b5f41e3076bc0fa3bb86cabbc91","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798447093_e49e260967ddf8cc9f1915ff0b281cbe","ReservedCode2":"4c8cb175e83163193eb65694b23d9ed414787b5f41e3076bc0fa3bb86cabbc91"}'>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
@@ -278,6 +278,13 @@ img{max-width:100%}
 .todo-row .btn{flex-shrink:0;min-height:40px;padding:0 11px;font-size:12.5px}
 .todo-more{font-size:12px;color:var(--muted);margin:10px 2px 0;display:flex;align-items:center;gap:5px;line-height:1.5}
 .todo-more .icon{width:14px;height:14px}
+.todo-restock{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.todo-restock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.todo-restock-title{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#6B5A3F;line-height:1.4}
+.todo-restock-title .icon{width:15px;height:15px}
+.todo-restock-title em{font-style:normal;font-weight:600;color:var(--muted);font-size:12px}
+.todo-restock-head .text-btn{min-height:32px;font-size:12px;padding:0 2px}
+.todo-ico.restock{background:#F3E7D2;color:#86633A}
 
 /* ---------- Meals ---------- */
 .week-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -1645,8 +1652,14 @@ function getTodos() {
     const d = daysUntil(f.expiryDate);
     if (d <= 2) list.push({ kind: 'fridge', id: f.id, icon: 'snow', title: d < 0 ? `${f.name} 已过期` : d === 0 ? `${f.name} 今天到期` : `${f.name} 还剩 ${d} 天`, meta: `${f.location} · ${f.qty} ${f.unit}`, urgency: d < 0 ? 'overdue' : (d === 0 ? 'today' : 'soon'), action: '去看看' });
   });
-  state.items.forEach(it => {
-    if (Number(it.qty) === 0) list.push({ kind: 'item', id: it.id, icon: 'box', title: `${it.name} 用完了`, meta: `在 ${it.location} · 该补货了`, urgency: 'normal', action: '去补货' });
+  lowStockItems().forEach(it => {
+    const qty = Number(it.qty) || 0;
+    const unit = it.unit || '件';
+    list.push({ kind: 'item', id: it.id, icon: 'box', title: qty === 0 ? `${it.name} 用完了` : `${it.name} 库存不多了`, meta: qty === 0 ? `在 ${it.location || '家里'} · 该补货了` : `只剩 ${qty} ${unit} · ${it.location || '家里'}`, urgency: 'normal', action: '去补货' });
+  });
+  state.restockNotes.forEach(n => {
+    if (n.done) return;
+    list.push({ kind: 'restock-note', id: n.id, icon: 'cart', title: n.text, meta: '待补货清单 · 买到了记得勾掉', urgency: 'normal', action: '买到了' });
   });
   const order = { overdue: 0, today: 1, soon: 2, normal: 3 };
   return list.sort((a, b) => order[a.urgency] - order[b.urgency]);
@@ -1663,7 +1676,10 @@ PAGE_RENDERERS.home = function renderHome() {
   const leftDays = Math.max(1, daysInMonth(t.getFullYear(), t.getMonth() + 1) - t.getDate() + 1);
   const wd = getWellDay(ts);
   const todos = getTodos();
-  const visibleTodos = todos.slice(0, 5);
+  const restockTodos = todos.filter(td => td.kind === 'item' || td.kind === 'restock-note');
+  const otherTodos = todos.filter(td => td.kind !== 'item' && td.kind !== 'restock-note');
+  const visibleTodos = otherTodos.slice(0, 5);
+  const visibleRestock = restockTodos.slice(0, 4);
   const alerts = fridgeAlerts();
   const billCount = dueSoonBills().length;
   const tinyDone = state.tiny.items.filter(i => i.done).length;
@@ -1687,6 +1703,7 @@ PAGE_RENDERERS.home = function renderHome() {
   const tinyRows = state.tiny.items.map(it => `<button type="button" class="tiny-row${it.done ? ' done' : ''}" data-action="home-toggle-tiny" data-id="${it.id}" aria-pressed="${it.done}"><span class="tick">${icon('check')}</span><span class="tiny-text">${esc(it.text)}</span></button>`).join('');
 
   const todoRows = visibleTodos.map(td => `<div class="todo-row"><span class="todo-ico ${td.urgency}" aria-hidden="true">${icon(td.icon)}</span><div class="todo-info"><strong>${esc(td.title)}</strong><span>${esc(td.meta)}</span></div><button type="button" class="btn btn-soft btn-sm" data-action="todo-action" data-kind="${td.kind}" data-id="${td.id}">${td.action}</button></div>`).join('');
+  const restockRows = visibleRestock.map(td => `<div class="todo-row"><span class="todo-ico restock" aria-hidden="true">${icon(td.icon)}</span><div class="todo-info"><strong>${esc(td.title)}</strong><span>${esc(td.meta)}</span></div><button type="button" class="btn btn-soft btn-sm" data-action="todo-action" data-kind="${td.kind}" data-id="${td.id}">${td.action}</button></div>`).join('');
 
   return `
   <section class="hero" data-hero>
@@ -1762,7 +1779,10 @@ PAGE_RENDERERS.home = function renderHome() {
         <div><p class="card-kicker">GENTLE REMINDERS</p><h3 id="homeTodoTitle">待办提醒</h3></div>
         <span class="count-pill">${todos.length} 件</span>
       </div>
-      ${visibleTodos.length ? `<div class="todo-list">${todoRows}</div>${todos.length > visibleTodos.length ? `<p class="todo-more">${icon('leaf')}还有 ${todos.length - visibleTodos.length} 件，慢慢来，不用一次做完。</p>` : ''}` : emptyState('🍃', '今天没有催人的事', '安心吃饭、好好休息，就是很棒的一天。')}
+      ${(visibleTodos.length || restockTodos.length) ? `
+        ${visibleTodos.length ? `<div class="todo-list">${todoRows}</div>${otherTodos.length > visibleTodos.length ? `<p class="todo-more">${icon('leaf')}还有 ${otherTodos.length - visibleTodos.length} 件，慢慢来，不用一次做完。</p>` : ''}` : ''}
+        ${restockTodos.length ? `<div class="todo-restock"><div class="todo-restock-head"><span class="todo-restock-title">${icon('cart')}待补货 <em>${restockTodos.length} 件</em></span><button type="button" class="text-btn" data-action="open-restock">去物品清单${icon('arrowR')}</button></div><div class="todo-list">${restockRows}</div>${restockTodos.length > visibleRestock.length ? `<p class="todo-more">${icon('box')}还有 ${restockTodos.length - visibleRestock.length} 件待补货，去物品清单看看。</p>` : ''}</div>` : ''}
+      ` : emptyState('🍃', '今天没有催人的事', '安心吃饭、好好休息，就是很棒的一天。')}
     </section>
   </div>`;
 };
@@ -2802,8 +2822,13 @@ const ACTIONS = {
     else if (kind === 'bill') toggleBill(id);
     else if (kind === 'fridge') { ui.fridgeStatus = 'all'; ui.fridgeCat = 'all'; navigate('fridge'); }
     else if (kind === 'item') { ui.itemTab = 'restock'; navigate('items'); }
+    else if (kind === 'restock-note') {
+      const n = state.restockNotes.find(x => x.id === id); if (!n) return;
+      n.done = true; save(); renderApp(); showToast(`「${n.text}」已标记为买到`);
+    }
   },
 
+  'open-restock': () => { ui.itemTab = 'restock'; navigate('items'); },
   'meal-tab': el => { ui.mealTab = el.dataset.tab; renderApp(); },
   'recipe-filter': el => { ui.recipeCat = el.dataset.cat; renderApp(); },
   'recipe-add': () => openRecipeModal(),
