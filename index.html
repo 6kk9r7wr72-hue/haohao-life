@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798428932_c8d38d3344a38020361ecf15de97e1bc","ReservedCode1":"0160e754daa0bcaf526d736adf1c030daf16a1957debe3a93b7d631a76bc784d","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798428932_c8d38d3344a38020361ecf15de97e1bc","ReservedCode2":"0160e754daa0bcaf526d736adf1c030daf16a1957debe3a93b7d631a76bc784d"}'>
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798432321_34ab9e912f8b96f8ee4622f5e24a5ae0","ReservedCode1":"70fd24638111dd26bcae0d345755fda48f503abfa5a01ca1daa435ad9c88848e","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798432321_34ab9e912f8b96f8ee4622f5e24a5ae0","ReservedCode2":"70fd24638111dd26bcae0d345755fda48f503abfa5a01ca1daa435ad9c88848e"}'>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
-<meta name="description" content="好好过日子——把三餐、账本、家务、缴费、冰库、身体、物品和日子收藏都照顾好的生活管家。">
+<meta name="description" content="好好过日子——把每日餐单、账本、家务、缴费、冰库、身体、物品和日子收藏都照顾好的生活管家。">
 <title>好好过日子 · 我的生活管家</title>
 <!-- html-contract: {"ids":[],"actions":[],"record_attrs":[]} -->
 <style>
@@ -294,7 +294,6 @@ img{max-width:100%}
 .slot-row{display:flex;align-items:center;gap:8px;width:100%;min-height:54px;padding:7px 8px;border-radius:14px;border:1px solid transparent;background:#F7F2E8;text-align:left;transition:background .2s,border-color .2s}
 .slot-row:hover{background:#F1EBDD;border-color:#E7DDCC}
 .slot-tag{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#EFE3D0;color:#7A5E3F;flex-shrink:0}
-.slot-row[data-slot="lunch"] .slot-tag{background:#E5ECD9;color:#53684A}
 .slot-row[data-slot="dinner"] .slot-tag{background:#F6E1D5;color:#95583E}
 .slot-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .slot-main strong{font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -807,6 +806,57 @@ img{max-width:100%}
 .week-note:last-child{margin-bottom:0}
 @media (max-width:1180px){.trend-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:380px){.chart-card{padding:14px}.chart-stat strong{font-size:19px}}
+
+
+/* ---------- 首页：体重记录 ---------- */
+.home-tracker.weight{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 16px;background:rgba(246,240,228,.94);border:1px solid #EADFCB}
+.home-tracker.weight .home-tracker-ico{color:#9B7B4F}
+.home-tracker.weight .home-tracker-mid{justify-content:flex-start}
+.home-tracker.weight .home-tracker-value strong{font-size:30px}
+.home-tracker.weight .home-tracker-value strong.empty{color:#B9AE9B;font-weight:600}
+.home-tracker.weight .home-tracker-actions{margin-top:0}
+.home-tracker.weight .home-tracker-actions .btn{flex:0 0 auto;padding:0 14px;min-height:42px}
+@media (max-width:600px){
+  .home-tracker.weight{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "mid action"}
+  .home-tracker.weight .home-tracker-head{grid-area:head}
+  .home-tracker.weight .home-tracker-mid{grid-area:mid}
+  .home-tracker.weight .home-tracker-actions{grid-area:action}
+}
+@media (max-width:360px){
+  .home-tracker.weight{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "mid" "action"}
+  .home-tracker.weight .home-tracker-actions .btn{width:100%}
+}
+
+/* ---------- 首页：喝水和运动 ---------- */
+.home-body-card{margin-bottom:16px;padding:20px 22px;background:linear-gradient(135deg,#F3F6EC 0%,#FBF6EC 100%);border-color:rgba(94,115,84,.16)}
+.home-body-head{align-items:flex-start;margin-bottom:13px}
+.home-body-sub{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+.home-body-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-tracker{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.home-tracker.water{background:rgba(231,237,223,.88);border:1px solid #DCE6D2}
+.home-tracker.move{background:rgba(250,238,229,.92);border:1px solid #F0DACB}
+.home-tracker-head{display:flex;align-items:center;gap:9px;min-width:0}
+.home-tracker-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,253,248,.88);flex-shrink:0;color:#6F8C66}
+.home-tracker.move .home-tracker-ico{color:#B9795A}
+.home-tracker-ico .icon{width:19px;height:19px}
+.home-tracker-head strong{display:block;font-family:var(--serif);font-size:16px;line-height:1.35;font-weight:700}
+.home-tracker-head span{display:block;font-size:12px;color:var(--muted);line-height:1.45;word-break:break-word}
+.home-tracker-mid{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.home-tracker-value{display:flex;align-items:baseline;gap:4px}
+.home-tracker-value strong{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.home-tracker-value span{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.home-tracker-tag{font-size:11.5px;font-weight:600;color:#6A6253;background:rgba(255,253,248,.82);padding:4px 8px;border-radius:99px;white-space:nowrap;line-height:1.4}
+.home-tracker-tag.ok{color:#53684A;background:#FFFDF8}
+.home-tracker .drop-row{padding:0;gap:2px;justify-content:flex-start}
+.home-tracker .drop-row .icon{width:13px;height:13px;flex:0 0 13px}
+.home-tracker .progress{height:8px;background:rgba(255,255,255,.68)}
+.home-tracker-actions{display:flex;align-items:center;gap:7px;margin-top:auto}
+.home-tracker-actions .round-btn{background:rgba(255,253,248,.9);width:40px;height:40px;min-width:40px}
+.home-tracker-actions .btn{flex:1;min-width:0;min-height:40px;padding:0 6px;font-size:13px;border-radius:12px;white-space:nowrap}
+.side-reset.danger{color:#9A4A30}
+.side-reset.danger:hover{background:#F8E2D8;color:#8A3F28}
+.sheet-reset.danger{color:#9A4A30;border-color:#EBCDBF;background:#FDF5F0}
+@media (max-width:380px){.home-body-grid{grid-template-columns:minmax(0,1fr)}.home-body-card{padding:15px}.home-tracker .drop-row{justify-content:space-between;gap:4px}.home-tracker .drop-row .icon{width:18px;height:18px;flex:0 0 18px}}
 </style>
 </head>
 <body>
@@ -838,6 +888,7 @@ img{max-width:100%}
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.6 4.4 6 7.5 6 10.6a6 6 0 0 1-12 0c0-3.1 2.4-6.2 6-10.6Z"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2Z"/></symbol>
     <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="M9 21l2.5-6-3-2.5 1.5-5 3.5 2.5 3 1.5M8 11l-2.5 4M14 13l2.5 3.5L19 18"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M8.2 10.2a5.4 5.4 0 0 1 7.6 0M12 11.5l1.8 3.2"/></symbol>
     <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.2l2-8H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="14" r="3.4"/></symbol>
@@ -862,6 +913,7 @@ img{max-width:100%}
     <div class="side-foot">
       <div class="side-quote"><span>今日一句</span><p>日子是过出来的，不是赶出来的。</p></div>
       <div class="storage-note" id="storageNote"><span class="dot"></span><span>数据保存在这台设备</span></div>
+      <button class="side-reset danger" type="button" data-action="clear-data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg>清空数据，重新开始</button>
       <button class="side-reset" type="button" data-action="reset-demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rotate"></use></svg>恢复示例数据</button>
     </div>
   </aside>
@@ -881,7 +933,7 @@ img{max-width:100%}
       <div class="desk-crumb"><span class="dot"></span>我的生活工作台</div>
       <div class="desk-date"><span id="deskDate"></span><span class="desk-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"></use></svg>本地保存</span></div>
     </div>
-    <main id="app" class="app-main" tabindex="-1"><section class="hero" data-hero><div class="hero-copy"><p class="hero-date">好好过日子</p><h2>把今天过得松软一点</h2><p>正在整理今天的三餐、预算和待办…</p></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" fill="#8FA882"/></svg></section></main>
+    <main id="app" class="app-main" tabindex="-1"><section class="hero" data-hero><div class="hero-copy"><p class="hero-date">好好过日子</p><h2>把今天过得松软一点</h2><p>正在整理今天的餐单、预算和待办…</p></div><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" fill="#8FA882"/></svg></section></main>
   </div>
 </div>
 
@@ -917,6 +969,7 @@ img{max-width:100%}
         <span class="more-copy"><strong>日子收藏夹</strong><span>把生活照片、心情和日期，收进一本会发光的相册</span></span>
       </button>
     </div>
+    <button class="sheet-reset danger" type="button" data-action="clear-data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"></use></svg>清空数据，重新开始</button>
     <button class="sheet-reset" type="button" data-action="reset-demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rotate"></use></svg>恢复示例数据</button>
   </div>
 </div>
@@ -1010,7 +1063,7 @@ const rel = n => ymd(addDays(todayDate(), n));
 
 /* ---------- 配置数据 ---------- */
 const NAV = [
-  { id: 'home', name: '首页', short: '首页', icon: 'home', desc: '今天的三餐、预算与待办' },
+  { id: 'home', name: '首页', short: '首页', icon: 'home', desc: '今天的两餐、预算与待办' },
   { id: 'meals', name: '今天吃什么', short: '吃什么', icon: 'bowl', desc: '一周菜单、菜谱与购物清单' },
   { id: 'ledger', name: '小日子账本', short: '账本', icon: 'wallet', desc: '收支记账、分类统计与月度预算' },
   { id: 'chores', name: '家务轮值表', short: '家务', icon: 'broom', desc: '清洁任务、周期设置与完成勾选' },
@@ -1137,13 +1190,13 @@ function createSeed() {
   ];
 
   const weekMenu = {
-    0: { breakfast: 'r3', lunch: 'r4', dinner: 'r6' },
-    1: { breakfast: 'r2', lunch: 'r7', dinner: 'r9' },
-    2: { breakfast: 'r1', lunch: 'r4', dinner: 'r8' },
-    3: { breakfast: 'r3', lunch: 'r11', dinner: 'r5' },
-    4: { breakfast: 'r2', lunch: 'r12', dinner: 'r6' },
-    5: { breakfast: 'r1', lunch: 'r4', dinner: 'r7' },
-    6: { breakfast: 'r3', lunch: 'r12', dinner: 'r9' }
+    0: { breakfast: 'r3', dinner: 'r6' },
+    1: { breakfast: 'r2', dinner: 'r9' },
+    2: { breakfast: 'r1', dinner: 'r8' },
+    3: { breakfast: 'r3', dinner: 'r5' },
+    4: { breakfast: 'r2', dinner: 'r6' },
+    5: { breakfast: 'r1', dinner: 'r7' },
+    6: { breakfast: 'r3', dinner: 'r9' }
   };
 
   const shopping = [
@@ -1230,13 +1283,13 @@ function createSeed() {
 
   const days = {};
   const seedDays = [
-    { water: 3, sleep: 7, sleepQuality: '还行', exercise: 15, exerciseType: '散步' },
-    { water: 7, sleep: 7.5, sleepQuality: '很香', exercise: 25, exerciseType: '散步' },
-    { water: 6, sleep: 6.5, sleepQuality: '还行', exercise: 0, exerciseType: '散步' },
-    { water: 8, sleep: 8, sleepQuality: '很香', exercise: 30, exerciseType: '瑜伽' },
-    { water: 5, sleep: 7, sleepQuality: '还行', exercise: 15, exerciseType: '拉伸' },
-    { water: 7, sleep: 6.5, sleepQuality: '没睡好', exercise: 0, exerciseType: '散步' },
-    { water: 6, sleep: 7.5, sleepQuality: '很香', exercise: 20, exerciseType: '散步' }
+    { water: 3, sleep: 7, sleepQuality: '还行', exercise: 15, exerciseType: '散步', weight: 52.8 },
+    { water: 7, sleep: 7.5, sleepQuality: '很香', exercise: 25, exerciseType: '散步', weight: 52.9 },
+    { water: 6, sleep: 6.5, sleepQuality: '还行', exercise: 0, exerciseType: '散步', weight: 52.9 },
+    { water: 8, sleep: 8, sleepQuality: '很香', exercise: 30, exerciseType: '瑜伽', weight: 53.0 },
+    { water: 5, sleep: 7, sleepQuality: '还行', exercise: 15, exerciseType: '拉伸', weight: 53.1 },
+    { water: 7, sleep: 6.5, sleepQuality: '没睡好', exercise: 0, exerciseType: '散步', weight: 53.1 },
+    { water: 6, sleep: 7.5, sleepQuality: '很香', exercise: 20, exerciseType: '散步', weight: 53.2 }
   ];
   seedDays.forEach((d, offset) => { days[rel(-offset)] = d; });
   const habitHist = {
@@ -1294,6 +1347,30 @@ function createSeed() {
   };
 }
 
+function createEmptyState() {
+  const ts = todayStr();
+  return {
+    version: APP_VERSION,
+    budgets: { [currentMonthKey()]: DEFAULT_BUDGET },
+    recipes: [],
+    weekMenu: {},
+    shopping: [],
+    ledger: { records: [] },
+    chores: [],
+    bills: [],
+    fridge: [],
+    wellness: { days: {}, habits: [] },
+    items: [],
+    restockNotes: [],
+    moments: [],
+    tiny: { date: ts, items: [
+      { id: 't1', text: '开窗通风 10 分钟，让屋子换口气', done: false },
+      { id: 't2', text: '给自己泡一杯热茶或温水', done: false },
+      { id: 't3', text: '睡前写下一件今天值得感谢的小事', done: false }
+    ] }
+  };
+}
+
 /* ---------- 读取、规整与保存 ---------- */
 let storageOk = true;
 function normalizeState(s) {
@@ -1302,6 +1379,7 @@ function normalizeState(s) {
   s.budgets = s.budgets && typeof s.budgets === 'object' ? s.budgets : {};
   s.recipes = Array.isArray(s.recipes) ? s.recipes : [];
   s.weekMenu = s.weekMenu && typeof s.weekMenu === 'object' ? s.weekMenu : {};
+  Object.keys(s.weekMenu).forEach(k => { if (s.weekMenu[k] && typeof s.weekMenu[k] === 'object') delete s.weekMenu[k].lunch; });
   s.shopping = Array.isArray(s.shopping) ? s.shopping : [];
   s.ledger = s.ledger && Array.isArray(s.ledger.records) ? s.ledger : { records: [] };
   s.chores = Array.isArray(s.chores) ? s.chores : [];
@@ -1564,10 +1642,10 @@ function navigate(page) {
    ============================================================ */
 function getWellDay(key) {
   const d = state.wellness.days[key];
-  return d && typeof d === 'object' ? d : { water: 0, sleep: 0, sleepQuality: '还行', exercise: 0, exerciseType: '散步' };
+  return d && typeof d === 'object' ? d : { water: 0, sleep: 0, sleepQuality: '还行', exercise: 0, exerciseType: '散步', weight: 0 };
 }
 function ensureWellDay(key) {
-  if (!state.wellness.days[key]) state.wellness.days[key] = { water: 0, sleep: 0, sleepQuality: '还行', exercise: 0, exerciseType: '散步' };
+  if (!state.wellness.days[key]) state.wellness.days[key] = { water: 0, sleep: 0, sleepQuality: '还行', exercise: 0, exerciseType: '散步', weight: 0 };
   return state.wellness.days[key];
 }
 function getTodos() {
@@ -1594,6 +1672,25 @@ function getTodos() {
 }
 
 /* ---------- 首页 ---------- */
+function openWeightModal() {
+  const ts = todayStr();
+  const wd = getWellDay(ts);
+  const cur = Number(wd.weight) > 0 ? Number(wd.weight).toFixed(1) : '';
+  openModal(`${modalHead('记录体重', '早上空腹称最准。记下今天的数字，只是照顾自己，不是评判。')}<form id="weightForm" novalidate>
+    <div class="field"><label for="weightInput">今天的体重（kg）</label><input class="input" id="weightInput" name="weight" type="number" inputmode="decimal" step="0.1" min="20" max="300" value="${cur}" placeholder="比如 52.8" autocomplete="off"></div>
+    ${formButtons(cur ? '更新体重' : '保存体重')}</form>`, { label: '记录体重' });
+  const form = document.getElementById('weightForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const raw = form.elements.weight.value.trim();
+    const w = Number(raw);
+    if (!raw || !isFinite(w) || w < 20 || w > 300) { setFormError(form, '请填写 20–300 kg 之间的体重，比如 52.8。'); return; }
+    const day = ensureWellDay(ts);
+    day.weight = Math.round(w * 10) / 10;
+    save(); closeModal(); renderApp(); showToast(`体重已记录：${day.weight.toFixed(1)} kg`, 'heart');
+  });
+  setTimeout(() => { const inp = document.getElementById('weightInput'); if (inp) inp.focus(); }, 60);
+}
 PAGE_RENDERERS.home = function renderHome() {
   const t = new Date();
   const ts = todayStr();
@@ -1610,9 +1707,27 @@ PAGE_RENDERERS.home = function renderHome() {
   const tinyDone = state.tiny.items.filter(i => i.done).length;
   const allTiny = state.tiny.items.length > 0 && tinyDone === state.tiny.items.length;
   const dayMenu = state.weekMenu[weekdayIdx(t)] || {};
+  const waterNow = Math.max(0, Number(wd.water) || 0);
+  const exerciseNow = Math.max(0, Number(wd.exercise) || 0);
+  const exerciseType = wd.exerciseType || '散步';
+  const weightNow = Number(wd.weight) > 0 ? Math.round(Number(wd.weight) * 10) / 10 : 0;
+  const hasWeight = weightNow > 0;
+  const prevWeightKeys = Object.keys(state.wellness.days).filter(k => k < ts && state.wellness.days[k] && Number(state.wellness.days[k].weight) > 0).sort();
+  const lastWeightKey = prevWeightKeys[prevWeightKeys.length - 1] || '';
+  const lastWeight = lastWeightKey ? Math.round(Number(state.wellness.days[lastWeightKey].weight) * 10) / 10 : 0;
+  let weightTag = '今天还没记录', weightSub = '还没有体重记录，记下第一笔吧';
+  if (hasWeight) {
+    weightSub = '今天已记录 · 早上空腹称最准';
+    if (lastWeight > 0) {
+      const diff = Math.round((weightNow - lastWeight) * 10) / 10;
+      weightTag = Math.abs(diff) < 0.05 ? '和上次一样' : `比上次 ${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(1)} kg`;
+    } else weightTag = '第一次记录';
+  } else if (lastWeight > 0 && lastWeightKey) {
+    weightSub = `上次 ${Number(lastWeightKey.slice(5, 7))}月${Number(lastWeightKey.slice(8, 10))}日 · ${lastWeight.toFixed(1)} kg`;
+  }
+  const homeDrops = Array.from({ length: 8 }, (_, i) => `<svg class="icon${i < Math.min(waterNow, 8) ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"></use></svg>`).join('');
   const mealSlots = [
     { key: 'breakfast', label: '早餐', ico: '🥣' },
-    { key: 'lunch', label: '午餐', ico: '🍱' },
     { key: 'dinner', label: '晚餐', ico: '🍲' }
   ];
   const heroArt = `<svg class="hero-art" viewBox="0 0 320 220" aria-hidden="true"><circle cx="250" cy="54" r="36" fill="#F2C983" opacity=".75"/><ellipse cx="150" cy="200" rx="132" ry="16" fill="#D9C9AE" opacity=".45"/><path d="M44 122h168c0 48-36 78-84 78S44 170 44 122Z" fill="#FFFDF8"/><path d="M54 132h148" stroke="#E9DFCC" stroke-width="5" stroke-linecap="round"/><path d="M92 108c-10-18 10-24 0-42M128 104c-10-18 10-24 0-42M164 108c-10-18 10-24 0-42" stroke="#FFFDF8" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/><path d="M62 176c24 18 58 24 94 22" stroke="#D3DEC9" stroke-width="8" stroke-linecap="round" fill="none" opacity=".8"/><g><path d="M246 188c0-44 18-72 50-82" stroke="#6F8A64" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M270 142c-22-4-30-20-26-36 18 2 28 14 26 36Z" fill="#8FA882"/><path d="M284 122c20-8 28-24 22-40-16 6-24 20-22 40Z" fill="#A9BE9B"/><path d="M258 162c-18-2-28-14-26-28 14 2 24 12 26 28Z" fill="#B7C8A8"/></g><g fill="#FFF9EE"><circle cx="216" cy="60" r="4"/><circle cx="284" cy="96" r="3"/><circle cx="200" cy="36" r="2.5"/></g></svg>`;
@@ -1642,10 +1757,36 @@ PAGE_RENDERERS.home = function renderHome() {
     </div>
   </section>
 
+  <section class="card home-body-card" aria-labelledby="homeBodyTitle">
+    <div class="card-head home-body-head">
+      <div><p class="card-kicker">BODY CARE</p><h3 id="homeBodyTitle">今天也要照顾好身体</h3><p class="home-body-sub">喝够水、动一动，不用很厉害，舒服就好。</p></div>
+      <button type="button" class="text-btn" data-action="nav" data-go="wellness">完整计划${icon('arrowR')}</button>
+    </div>
+    <div class="home-body-grid">
+      <div class="home-tracker water">
+        <div class="home-tracker-head"><span class="home-tracker-ico" aria-hidden="true">${icon('drop')}</span><div><strong>喝水</strong><span>目标 8 杯 · 250ml/杯</span></div></div>
+        <div class="home-tracker-mid"><div class="home-tracker-value"><strong>${waterNow}</strong><span>/ 8 杯</span></div><span class="home-tracker-tag${waterNow >= 8 ? ' ok' : ''}">${waterNow >= 8 ? '今天达标啦' : `还差 ${Math.max(0, 8 - waterNow)} 杯`}</span></div>
+        <div class="drop-row home-drops" aria-hidden="true">${homeDrops}</div>
+        <div class="home-tracker-actions"><button type="button" class="round-btn" data-action="water-minus" aria-label="少喝一杯"${waterNow <= 0 ? ' disabled' : ''}>−</button><button type="button" class="btn btn-primary" data-action="water-plus"${waterNow >= 12 ? ' disabled' : ''}>+ 喝一杯</button></div>
+      </div>
+      <div class="home-tracker move">
+        <div class="home-tracker-head"><span class="home-tracker-ico" aria-hidden="true">${icon('run')}</span><div><strong>运动</strong><span>目标 30 分钟 · ${esc(exerciseType)}</span></div></div>
+        <div class="home-tracker-mid"><div class="home-tracker-value"><strong>${exerciseNow}</strong><span>/ 30 分钟</span></div><span class="home-tracker-tag${exerciseNow >= 30 ? ' ok' : ''}">${exerciseNow >= 30 ? '今天达标啦' : `还差 ${Math.max(0, 30 - exerciseNow)} 分钟`}</span></div>
+        <div class="progress warm" role="progressbar" aria-label="今日运动目标进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct(exerciseNow, 30))}"><span style="width:${pct(exerciseNow, 30)}%"></span></div>
+        <div class="home-tracker-actions"><button type="button" class="round-btn" data-action="exercise-minus" aria-label="运动减少五分钟"${exerciseNow <= 0 ? ' disabled' : ''}>−</button><button type="button" class="btn btn-warm" data-action="exercise-quick" data-min="10"${exerciseNow >= 300 ? ' disabled' : ''}>+ 10 分钟</button></div>
+      </div>
+      <div class="home-tracker weight">
+        <div class="home-tracker-head"><span class="home-tracker-ico" aria-hidden="true">${icon('scale')}</span><div><strong>体重</strong><span>${weightSub}</span></div></div>
+        <div class="home-tracker-mid"><div class="home-tracker-value"><strong${hasWeight ? '' : ' class="empty"'}>${hasWeight ? weightNow.toFixed(1) : '--'}</strong><span>kg</span></div><span class="home-tracker-tag${hasWeight ? ' ok' : ''}">${weightTag}</span></div>
+        <div class="home-tracker-actions"><button type="button" class="btn btn-primary" data-action="weight-record">${hasWeight ? '更新体重' : '记录体重'}</button></div>
+      </div>
+    </div>
+  </section>
+
   <div class="home-grid">
     <section class="card meal-card" aria-labelledby="homeMealsTitle">
       <div class="card-head">
-        <div><p class="card-kicker">TODAY'S MEALS</p><h3 id="homeMealsTitle">今日三餐</h3></div>
+        <div><p class="card-kicker">TODAY'S MEALS</p><h3 id="homeMealsTitle">今日两餐</h3></div>
         <button type="button" class="text-btn" data-action="nav" data-go="meals">本周菜单${icon('arrowR')}</button>
       </div>
       <div class="meal-list">${mealRows}</div>
@@ -1688,7 +1829,7 @@ PAGE_RENDERERS.home = function renderHome() {
 function renderWeekTab() {
   const dates = weekDates();
   const today = todayStr();
-  const slots = [{ key: 'breakfast', tag: '早', label: '早餐' }, { key: 'lunch', tag: '午', label: '午餐' }, { key: 'dinner', tag: '晚', label: '晚餐' }];
+  const slots = [{ key: 'breakfast', tag: '早', label: '早餐' }, { key: 'dinner', tag: '晚', label: '晚餐' }];
   const cards = dates.map((d, idx) => {
     const ds = ymd(d);
     const isToday = ds === today;
@@ -2184,13 +2325,13 @@ function swapHomeMeal(slot) {
   if (!state.weekMenu[idx]) state.weekMenu[idx] = {};
   const cur = state.weekMenu[idx][slot];
   if (state.recipes.length < 2) { showToast('至少要有两道菜，才能换着吃呀', 'leaf'); return; }
-  const pref = { breakfast: ['早餐', '主食', '甜品', '快手菜'], lunch: ['主食', '快手菜', '轻食', '汤羹'], dinner: ['汤羹', '快手菜', '轻食', '主食'] };
+  const pref = { breakfast: ['早餐', '主食', '甜品', '快手菜'], dinner: ['汤羹', '快手菜', '轻食', '主食'] };
   let pool = state.recipes.filter(r => r.id !== cur && pref[slot].includes(r.category));
   if (!pool.length) pool = state.recipes.filter(r => r.id !== cur);
   const pick = pool[Math.floor(Math.random() * pool.length)];
   state.weekMenu[idx][slot] = pick.id;
   save(); renderApp();
-  showToast(`${slot === 'breakfast' ? '早餐' : slot === 'lunch' ? '午餐' : '晚餐'}换成「${pick.name}」啦`);
+  showToast(`${slot === 'breakfast' ? '早餐' : '晚餐'}换成「${pick.name}」啦`);
 }
 
 /* ---------- 今天吃什么 ---------- */
@@ -2226,12 +2367,12 @@ function deleteRecipe(id) {
   const r = recipeById(id); if (!r) return;
   openConfirm({ emoji: '🍳', title: `删除「${r.name}」？`, message: '删除后，本周菜单里用到这道菜的餐次会变成“还没安排”，但已经生成的购物清单会保留。', confirmText: '删除菜谱', onConfirm: () => {
     state.recipes = state.recipes.filter(x => x.id !== id);
-    Object.keys(state.weekMenu).forEach(k => { ['breakfast', 'lunch', 'dinner'].forEach(s => { if (state.weekMenu[k][s] === id) delete state.weekMenu[k][s]; }); });
+    Object.keys(state.weekMenu).forEach(k => { ['breakfast', 'dinner'].forEach(s => { if (state.weekMenu[k][s] === id) delete state.weekMenu[k][s]; }); });
     save(); renderApp(); showToast('菜谱已删除', 'trash');
   } });
 }
 function openSlotPicker(dayIdx, slot) {
-  const slotLabel = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐' }[slot] || '这一餐';
+  const slotLabel = { breakfast: '早餐', dinner: '晚餐' }[slot] || '这一餐';
   const current = (state.weekMenu[dayIdx] || {})[slot] || '';
   const cats = ['全部', ...RECIPE_CATS];
   const listHtml = state.recipes.map(r => {
@@ -2264,7 +2405,7 @@ function pickMeal(day, slot, id) {
   state.weekMenu[day][slot] = id;
   save(); closeModal(); renderApp();
   const r = recipeById(id);
-  showToast(`${DAY_NAMES[day]}${slot === 'breakfast' ? '早餐' : slot === 'lunch' ? '午餐' : '晚餐'}安排成「${r ? r.name : ''}」`);
+  showToast(`${DAY_NAMES[day]}${slot === 'breakfast' ? '早餐' : '晚餐'}安排成「${r ? r.name : ''}」`);
 }
 function clearMeal(day, slot) {
   if (state.weekMenu[day]) delete state.weekMenu[day][slot];
@@ -2274,7 +2415,7 @@ function generateShopping() {
   const existing = new Set(state.shopping.map(s => s.name.trim()));
   const added = [];
   Object.keys(state.weekMenu).forEach(day => {
-    ['breakfast', 'lunch', 'dinner'].forEach(slot => {
+    ['breakfast', 'dinner'].forEach(slot => {
       const r = recipeById((state.weekMenu[day] || {})[slot]);
       if (!r) return;
       (r.ingredients || []).forEach(ing => {
@@ -2684,8 +2825,15 @@ function deleteMoment(id) {
 
 /* ---------- 恢复示例数据 ---------- */
 function resetDemo() {
-  openConfirm({ emoji: '🌿', title: '恢复成示例数据？', message: '现在记录的三餐、账本、家务、缴费、冰库、身体记录、物品和收藏，都会被全新的示例数据替换。这个操作不能撤销。', confirmText: '恢复示例', danger: false, onConfirm: () => {
+  openConfirm({ emoji: '🌿', title: '恢复成示例数据？', message: '现在记录的两餐、账本、家务、缴费、冰库、身体记录、物品和收藏，都会被全新的示例数据替换。这个操作不能撤销。', confirmText: '恢复示例', danger: false, onConfirm: () => {
     state = createSeed(); persist(); resetUi(); closeModal(); renderApp(); window.scrollTo(0, 0); showToast('已经恢复成示例数据，重新开始好好过日子');
+  } });
+}
+
+/* ---------- 清空数据，重新开始 ---------- */
+function clearAllData() {
+  openConfirm({ emoji: '🧹', title: '清空所有数据，重新开始？', message: '两餐菜单、菜谱、购物清单、账本、家务、缴费、冰库、身体记录、物品和收藏都会被清空，只留下默认预算和三件生活小事。这个操作不能撤销。', confirmText: '清空并重新开始', danger: true, onConfirm: () => {
+    state = createEmptyState(); persist(); resetUi(); closeModal(); renderApp(); window.scrollTo(0, 0); showToast('已经清空，从今天重新开始');
   } });
 }
 
@@ -2697,6 +2845,7 @@ const ACTIONS = {
   'open-more': () => openMoreSheet(),
   'close-more': () => closeMoreSheet(),
   'reset-demo': () => resetDemo(),
+  'clear-data': () => clearAllData(),
   'modal-close': () => closeModal(),
   'modal-backdrop': (el, e) => { if (e.target === el) closeModal(); },
   'confirm-yes': () => { const fn = pendingConfirm; pendingConfirm = null; closeModal(); if (fn) fn(); },
@@ -2769,6 +2918,7 @@ const ACTIONS = {
   'exercise-minus': () => changeExercise(-5),
   'exercise-plus': () => changeExercise(5),
   'exercise-quick': el => changeExercise(Number(el.dataset.min) || 10),
+  'weight-record': () => openWeightModal(),
   'wellness-type': el => { ensureWellDay(todayStr()).exerciseType = el.dataset.type; save(); renderApp(); },
   'habit-add': () => openHabitModal(),
   'habit-edit': el => { const h = state.wellness.habits.find(x => x.id === el.dataset.id); if (h) openHabitModal(h); },
