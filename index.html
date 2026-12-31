@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798457532_08fe469bb1956200d06f83c17d7e321a","ReservedCode1":"26af11437ee2f0886be23a1772d5ce72d77defa559ab85fe8f55c8c39646b89b","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798457532_08fe469bb1956200d06f83c17d7e321a","ReservedCode2":"26af11437ee2f0886be23a1772d5ce72d77defa559ab85fe8f55c8c39646b89b"}'>
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"385205960551228_1798681832_251edca7e0bdfd7375b1469c2e5854f4","ReservedCode1":"51391cd31b5d1d4ac98cd636fa8e9c81d18e43e13bc6c508cbf5277982a76ad7","ContentPropagator":"001191110000802100433B10002","PropagateID":"385205960551228_1798681832_251edca7e0bdfd7375b1469c2e5854f4","ReservedCode2":"51391cd31b5d1d4ac98cd636fa8e9c81d18e43e13bc6c508cbf5277982a76ad7"}'>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F2E8">
@@ -1107,8 +1107,70 @@ const NAV = [
 const NAV_MAP = Object.fromEntries(NAV.map(n => [n.id, n]));
 const MORE_PAGES = ['bills', 'fridge', 'wellness', 'items', 'moments'];
 
-const RECIPE_CATS = ['快手菜', '主食', '汤羹', '轻食', '早餐', '甜品'];
-const RECIPE_EMOJI = { '快手菜': '🥘', '主食': '🍚', '汤羹': '🍲', '轻食': '🥗', '早餐': '🥣', '甜品': '🍮' };
+const RECIPE_CATS = ['荤菜', '素菜', '蛋类', '汤羹', '凉菜', '主食', '快手菜', '轻食'];
+const RECIPE_EMOJI = { '荤菜': '🍖', '素菜': '🥬', '蛋类': '🥚', '汤羹': '🍲', '凉菜': '🥗', '主食': '🍚', '快手菜': '🥘', '轻食': '🥗' };
+/* 冬季祛湿四菜一汤菜谱包（12 套共 60 道，清蒸鲈鱼菜谱库已有，此处收录其余 59 道） */
+const NEW_RECIPES = [
+  {"id": "r101", "name": "白萝卜焖虾仁", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第01套", "ingredients": [{"name": "白萝卜", "amount": "400g"}, {"name": "鲜虾仁", "amount": "100g"}, {"name": "姜蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香姜蒜", "下萝卜块翻炒", "加半碗水焖8分钟", "放虾仁焖2分钟加盐"]},
+  {"id": "r102", "name": "蒜蓉西芹百合", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第01套", "ingredients": [{"name": "西芹", "amount": "200g"}, {"name": "鲜百合", "amount": "50g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["西芹切片", "百合掰开", "热油爆香蒜末", "下西芹大火快炒1分钟", "下百合翻炒30秒", "加盐出锅"]},
+  {"id": "r103", "name": "白灼广东菜心", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第01套", "ingredients": [{"name": "广东菜心", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "食用油", "amount": "适量"}], "steps": ["沸水加几滴油", "下菜心烫1分钟至断生捞出", "淋上生抽、蒜末", "泼少许热油"]},
+  {"id": "r104", "name": "茯苓山药排骨汤", "category": "汤羹", "time": 60, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第01套", "ingredients": [{"name": "排骨", "amount": "200g"}, {"name": "铁棍山药", "amount": "半根"}, {"name": "白茯苓", "amount": "15g"}, {"name": "姜片", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["排骨焯水", "与茯苓（冲洗）、姜片一同入锅", "加足量水慢炖40分钟", "下山药段再炖15分钟", "加少许盐"]},
+  {"id": "r105", "name": "香菇滑鸡片", "category": "荤菜", "time": 20, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第02套", "ingredients": [{"name": "鸡胸肉", "amount": "250g"}, {"name": "鲜香菇", "amount": "6朵"}, {"name": "姜丝", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}, {"name": "生抽", "amount": "适量"}], "steps": ["鸡片加淀粉生抽抓匀", "铺香菇片姜丝", "水开蒸10分钟"]},
+  {"id": "r106", "name": "肉末蒸嫩豆腐", "category": "荤菜", "time": 20, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第02套", "ingredients": [{"name": "嫩豆腐", "amount": "1盒"}, {"name": "猪肉末", "amount": "100g"}, {"name": "葱花", "amount": "适量"}, {"name": "生抽", "amount": "适量"}], "steps": ["豆腐切块摆盘", "铺上炒香的肉末", "水开蒸8分钟", "淋生抽"]},
+  {"id": "r107", "name": "清炒莴笋木耳", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第02套", "ingredients": [{"name": "莴笋", "amount": "1根"}, {"name": "泡发木耳", "amount": "80g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["木耳焯水1分钟", "热油爆香蒜末", "下莴笋木耳快炒2分钟", "加盐"]},
+  {"id": "r108", "name": "蒜蓉油麦菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第02套", "ingredients": [{"name": "油麦菜", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["蒜末爆香", "下油麦菜大火快炒1分钟至断生翠绿", "加盐"]},
+  {"id": "r109", "name": "番茄菌菇蛋花汤", "category": "汤羹", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第02套", "ingredients": [{"name": "番茄", "amount": "2个"}, {"name": "白玉菇", "amount": "100g"}, {"name": "鸡蛋", "amount": "2个"}, {"name": "葱花", "amount": "适量"}], "steps": ["番茄炒出汁加水煮开", "放白玉菇煮3分钟", "淋蛋液撒葱花"]},
+  {"id": "r110", "name": "白灼海白虾", "category": "荤菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第03套", "ingredients": [{"name": "海白虾", "amount": "350g"}, {"name": "姜片", "amount": "适量"}, {"name": "葱段", "amount": "适量"}, {"name": "料酒", "amount": "适量"}, {"name": "生抽", "amount": "适量"}], "steps": ["冷水下姜葱料酒煮开", "倒入虾煮2分钟变红捞出", "配蘸料"]},
+  {"id": "r111", "name": "韭菜炒鸡蛋", "category": "蛋类", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第03套", "ingredients": [{"name": "韭菜", "amount": "200g"}, {"name": "鸡蛋", "amount": "3个"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["鸡蛋炒散盛出", "下韭菜段大火快炒30秒", "倒回鸡蛋拌匀"]},
+  {"id": "r112", "name": "清炒山药胡萝卜", "category": "素菜", "time": 12, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第03套", "ingredients": [{"name": "铁棍山药", "amount": "200g"}, {"name": "胡萝卜", "amount": "1根"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["山药胡萝卜切片焯水1分钟", "热油爆蒜快炒2分钟", "加盐"]},
+  {"id": "r113", "name": "蚝油生菜", "category": "素菜", "time": 6, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第03套", "ingredients": [{"name": "生菜", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "蚝油", "amount": "适量"}, {"name": "食用油", "amount": "适量"}], "steps": ["沸水加几滴油烫生菜20秒捞出", "淋蒜末蚝油热油汁"]},
+  {"id": "r114", "name": "白菜海带豆腐汤", "category": "汤羹", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第03套", "ingredients": [{"name": "大白菜", "amount": "200g"}, {"name": "泡发海带结", "amount": "80g"}, {"name": "嫩豆腐", "amount": "150g"}, {"name": "盐", "amount": "少许"}], "steps": ["海带豆腐加水煮开5分钟", "下白菜叶煮软", "加少许盐调味"]},
+  {"id": "r115", "name": "土豆胡萝卜焖鸡", "category": "荤菜", "time": 30, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第04套", "ingredients": [{"name": "鸡腿肉", "amount": "350g"}, {"name": "土豆", "amount": "1个"}, {"name": "胡萝卜", "amount": "1根"}, {"name": "生抽", "amount": "适量"}], "steps": ["鸡块炒变色", "加土豆胡萝卜生抽热水焖15分钟", "收汁"]},
+  {"id": "r116", "name": "虾仁蒸水蛋", "category": "蛋类", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第04套", "ingredients": [{"name": "鸡蛋", "amount": "3个"}, {"name": "鲜虾仁", "amount": "80g"}, {"name": "温水", "amount": "适量"}, {"name": "蒸鱼豉油", "amount": "适量"}], "steps": ["蛋液加1.5倍温水蒸8分钟凝固", "放虾仁再蒸2分钟", "淋豉油"]},
+  {"id": "r117", "name": "醋溜绿豆芽", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第04套", "ingredients": [{"name": "绿豆芽", "amount": "350g"}, {"name": "干辣椒", "amount": "2个"}, {"name": "蒜末", "amount": "适量"}, {"name": "陈醋", "amount": "适量"}], "steps": ["热油爆香蒜末辣椒", "下豆芽大火快炒1分钟", "沿锅边淋陈醋"]},
+  {"id": "r118", "name": "蒜蓉菠菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第04套", "ingredients": [{"name": "菠菜", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["菠菜焯水30秒去草酸捞出", "热油爆蒜", "倒入菠菜快炒出锅"]},
+  {"id": "r119", "name": "白萝卜丝鲫鱼汤", "category": "汤羹", "time": 30, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第04套", "ingredients": [{"name": "鲫鱼", "amount": "1条"}, {"name": "白萝卜", "amount": "半根"}, {"name": "姜片", "amount": "适量"}, {"name": "葱花", "amount": "适量"}], "steps": ["鲫鱼煎至两面微黄", "加开水姜片炖15分钟", "下萝卜丝煮5分钟"]},
+  {"id": "r120", "name": "蒜苗炒肉丝", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第05套", "ingredients": [{"name": "猪瘦肉", "amount": "180g"}, {"name": "青蒜苗", "amount": "150g"}, {"name": "生抽", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}], "steps": ["肉丝抓匀炒熟盛出", "下蒜苗段快炒1分钟", "倒回肉丝拌匀"]},
+  {"id": "r121", "name": "家常红烧豆腐", "category": "素菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第05套", "ingredients": [{"name": "老豆腐", "amount": "400g"}, {"name": "葱花", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "蚝油", "amount": "适量"}], "steps": ["豆腐切块煎至两面金黄", "加生抽蚝油半碗水焖3分钟", "收汁撒葱花"]},
+  {"id": "r122", "name": "清炒莲藕片", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第05套", "ingredients": [{"name": "莲藕", "amount": "1节"}, {"name": "蒜末", "amount": "适量"}, {"name": "白醋", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["莲藕切片泡水去淀粉", "热油爆香蒜末", "下藕片快炒2分钟", "淋白醋加盐"]},
+  {"id": "r123", "name": "清炒上海青", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第05套", "ingredients": [{"name": "上海青", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香蒜末", "先下菜帮炒30秒", "再下菜叶快炒1分钟加盐"]},
+  {"id": "r124", "name": "口蘑嫩豆腐汤", "category": "汤羹", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第05套", "ingredients": [{"name": "口蘑", "amount": "150g"}, {"name": "嫩豆腐", "amount": "1盒"}, {"name": "葱花", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["口蘑切片煎出鲜汁", "加开水和豆腐块煮5分钟", "加盐撒葱花"]},
+  {"id": "r125", "name": "青椒炒鸡胸肉", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第06套", "ingredients": [{"name": "鸡胸肉", "amount": "200g"}, {"name": "青椒", "amount": "2个"}, {"name": "蒜末", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["鸡胸肉切片加生抽淀粉抓匀", "滑炒变色", "下青椒块大火快炒2分钟", "加盐"]},
+  {"id": "r126", "name": "葱花摊鸡蛋", "category": "蛋类", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第06套", "ingredients": [{"name": "鸡蛋", "amount": "4个"}, {"name": "葱花", "amount": "30g"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["蛋液加葱花和盐搅匀", "热油倒入中小火煎至两面金黄"]},
+  {"id": "r127", "name": "蒜蓉西兰花", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第06套", "ingredients": [{"name": "西兰花", "amount": "1颗"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["西兰花切小朵焯水1分钟", "热油爆蒜快炒1分钟加盐"]},
+  {"id": "r128", "name": "清炒娃娃菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第06套", "ingredients": [{"name": "娃娃菜", "amount": "2棵"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["娃娃菜切条", "热油爆香蒜末", "大火快炒2分钟至软嫩加盐"]},
+  {"id": "r129", "name": "薏米山药瘦肉汤", "category": "汤羹", "time": 40, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第06套", "ingredients": [{"name": "猪瘦肉", "amount": "150g"}, {"name": "铁棍山药", "amount": "半根"}, {"name": "炒薏米", "amount": "20g"}, {"name": "姜片", "amount": "适量"}], "steps": ["炒薏米浸泡半小时", "与瘦肉姜片炖30分钟", "下山药再炖15分钟"]},
+  {"id": "r130", "name": "清蒸巴沙鱼柳", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第07套", "ingredients": [{"name": "巴沙鱼柳", "amount": "300g"}, {"name": "姜葱丝", "amount": "适量"}, {"name": "蒸鱼豉油", "amount": "适量"}, {"name": "食用油", "amount": "适量"}], "steps": ["鱼柳切块铺姜丝", "水开蒸7分钟", "倒掉腥水", "撒葱丝淋热油豉油"]},
+  {"id": "r131", "name": "虾皮蒸水蛋", "category": "蛋类", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第07套", "ingredients": [{"name": "鸡蛋", "amount": "3个"}, {"name": "淡干虾皮", "amount": "15g"}, {"name": "温水", "amount": "适量"}, {"name": "香油", "amount": "适量"}], "steps": ["蛋液加1.5倍温水蒸8分钟凝固", "撒虾皮再蒸2分钟", "淋香油"]},
+  {"id": "r132", "name": "炝炒土豆丝", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第07套", "ingredients": [{"name": "土豆", "amount": "2个"}, {"name": "干辣椒", "amount": "2个"}, {"name": "白醋", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["土豆切丝洗净淀粉", "热油爆辣椒大火快炒2分钟", "淋白醋加盐"]},
+  {"id": "r133", "name": "蒜蓉茼蒿", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第07套", "ingredients": [{"name": "茼蒿", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香蒜末", "下茼蒿段大火快炒1分钟至断生", "加盐出锅"]},
+  {"id": "r134", "name": "紫菜豆腐蛋花汤", "category": "汤羹", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第07套", "ingredients": [{"name": "免洗紫菜", "amount": "10g"}, {"name": "嫩豆腐", "amount": "150g"}, {"name": "鸡蛋", "amount": "1个"}, {"name": "葱花", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["水开下豆腐块和紫菜煮2分钟", "淋入蛋液", "加盐撒葱花"]},
+  {"id": "r135", "name": "胡萝卜板栗焖鸭块", "category": "荤菜", "time": 40, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第08套", "ingredients": [{"name": "鸭肉", "amount": "350g"}, {"name": "去壳板栗", "amount": "120g"}, {"name": "胡萝卜", "amount": "1根"}, {"name": "姜片", "amount": "适量"}, {"name": "生抽", "amount": "适量"}], "steps": ["鸭块焯水炒出油脂", "加姜片生抽热水焖20分钟", "放板栗胡萝卜再焖15分钟"]},
+  {"id": "r136", "name": "凉拌千张丝", "category": "凉菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第08套", "ingredients": [{"name": "千张", "amount": "2张"}, {"name": "黄瓜", "amount": "半根"}, {"name": "蒜末", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "香醋", "amount": "适量"}], "steps": ["千张切丝焯水1分钟捞出过凉", "加黄瓜丝蒜末生抽香醋拌匀"]},
+  {"id": "r137", "name": "清炒菜花", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第08套", "ingredients": [{"name": "菜花", "amount": "350g"}, {"name": "蒜片", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "食用油", "amount": "适量"}], "steps": ["菜花掰小朵焯水1分钟", "热油爆香蒜片", "大火快炒2分钟", "淋生抽"]},
+  {"id": "r138", "name": "姜丝炒菠菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第08套", "ingredients": [{"name": "菠菜", "amount": "350g"}, {"name": "嫩姜丝", "amount": "15g"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["菠菜焯水30秒去草酸捞出", "热油爆香姜丝", "倒入菠菜快炒", "加盐"]},
+  {"id": "r139", "name": "海带芽菌菇汤", "category": "汤羹", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第08套", "ingredients": [{"name": "干海带芽", "amount": "8g"}, {"name": "海鲜菇", "amount": "100g"}, {"name": "葱花", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["海带芽泡发洗净", "与海鲜菇加开水煮5分钟", "加少许盐撒葱花"]},
+  {"id": "r140", "name": "洋葱炒猪肝", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第09套", "ingredients": [{"name": "猪肝", "amount": "200g"}, {"name": "紫皮洋葱", "amount": "半个"}, {"name": "姜丝", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}], "steps": ["猪肝切片抓淀粉滑炒变色盛出", "炒香洋葱", "倒回猪肝快炒", "加生抽"]},
+  {"id": "r141", "name": "番茄炒鸡蛋", "category": "蛋类", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第09套", "ingredients": [{"name": "番茄", "amount": "2个"}, {"name": "鸡蛋", "amount": "3个"}, {"name": "葱花", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["鸡蛋炒嫩盛出", "番茄炒出沙", "倒回鸡蛋翻炒均匀", "加盐撒葱花"]},
+  {"id": "r142", "name": "醋溜大白菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第09套", "ingredients": [{"name": "大白菜帮", "amount": "350g"}, {"name": "干辣椒", "amount": "2个"}, {"name": "陈醋", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["白菜帮斜片", "热油爆辣椒大火快炒2分钟", "淋陈醋生抽加盐"]},
+  {"id": "r143", "name": "蒜蓉小白菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第09套", "ingredients": [{"name": "小白菜", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香蒜末", "下小白菜大火快炒1分钟至翠绿断生", "加盐"]},
+  {"id": "r144", "name": "赤小豆芡实排骨汤", "category": "汤羹", "time": 60, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第09套", "ingredients": [{"name": "排骨", "amount": "200g"}, {"name": "赤小豆", "amount": "20g"}, {"name": "芡实", "amount": "15g"}, {"name": "姜片", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["赤小豆芡实提前浸泡1小时", "与焯水排骨姜片慢炖45分钟", "加盐"]},
+  {"id": "r145", "name": "杏鲍菇炒肉片", "category": "荤菜", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第10套", "ingredients": [{"name": "杏鲍菇", "amount": "1根"}, {"name": "猪瘦肉", "amount": "150g"}, {"name": "蒜片", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["肉片抓生抽淀粉滑炒变色", "下杏鲍菇片大火快炒2分钟", "加盐"]},
+  {"id": "r146", "name": "葱花煎蛋", "category": "蛋类", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第10套", "ingredients": [{"name": "鸡蛋", "amount": "4个"}, {"name": "葱花", "amount": "30g"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["蛋液加葱花和盐打散", "热油倒入中火煎至两面金黄", "切块"]},
+  {"id": "r147", "name": "白灼芥兰", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第10套", "ingredients": [{"name": "芥兰", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "食用油", "amount": "适量"}], "steps": ["沸水加几滴油烫芥兰1分钟捞出", "铺蒜末淋生抽", "泼热油"]},
+  {"id": "r148", "name": "手撕包菜", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第10套", "ingredients": [{"name": "包菜", "amount": "半颗"}, {"name": "干辣椒", "amount": "2个"}, {"name": "蒜片", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "陈醋", "amount": "适量"}], "steps": ["热油爆香蒜片辣椒", "下撕好的包菜大火快炒2分钟", "淋生抽陈醋"]},
+  {"id": "r149", "name": "萝卜丝虾皮豆腐汤", "category": "汤羹", "time": 15, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第10套", "ingredients": [{"name": "白萝卜", "amount": "半根"}, {"name": "嫩豆腐", "amount": "150g"}, {"name": "淡干虾皮", "amount": "15g"}, {"name": "葱花", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["萝卜丝炒软加开水煮开", "放豆腐块和虾皮煮5分钟", "加盐撒葱花"]},
+  {"id": "r150", "name": "香煎带鱼段", "category": "荤菜", "time": 20, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第11套", "ingredients": [{"name": "带鱼段", "amount": "350g"}, {"name": "姜片", "amount": "适量"}, {"name": "料酒", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["带鱼抹盐料酒腌15分钟擦干", "热油中小火煎至两面金黄酥香"]},
+  {"id": "r151", "name": "素炒三丝", "category": "素菜", "time": 12, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第11套", "ingredients": [{"name": "土豆", "amount": "1个"}, {"name": "胡萝卜", "amount": "半根"}, {"name": "青椒", "amount": "1个"}, {"name": "蒜末", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["三丝切匀", "土豆丝洗净淀粉", "热油爆蒜大火快炒2分钟", "加盐"]},
+  {"id": "r152", "name": "清炒平菇", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第11套", "ingredients": [{"name": "平菇", "amount": "300g"}, {"name": "蒜末", "amount": "适量"}, {"name": "葱花", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["平菇撕小朵焯水挤干", "热油爆蒜快炒2分钟", "淋少许生抽加盐"]},
+  {"id": "r153", "name": "蒜蓉油菜", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第11套", "ingredients": [{"name": "小油菜", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香蒜末", "下小油菜大火快炒1分钟至翠绿断生", "加盐出锅"]},
+  {"id": "r154", "name": "菠菜丸子汤", "category": "汤羹", "time": 20, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第11套", "ingredients": [{"name": "猪肉馅", "amount": "150g"}, {"name": "菠菜", "amount": "200g"}, {"name": "姜末", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["肉馅加姜末淀粉搅上劲挤丸子煮熟", "下焯水菠菜煮1分钟", "加盐"]},
+  {"id": "r155", "name": "芋头蒸排骨", "category": "荤菜", "time": 40, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第12套", "ingredients": [{"name": "排骨", "amount": "200g"}, {"name": "荔浦芋头", "amount": "200g"}, {"name": "姜末", "amount": "适量"}, {"name": "蒜末", "amount": "适量"}, {"name": "生抽", "amount": "适量"}, {"name": "料酒", "amount": "适量"}, {"name": "豆豉", "amount": "适量"}, {"name": "淀粉", "amount": "适量"}], "steps": ["排骨用生抽、料酒、豆豉、蒜末和少许淀粉腌制", "芋头切小块铺盘底", "放排骨", "水开蒸30分钟"]},
+  {"id": "r156", "name": "芹菜炒香干", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第12套", "ingredients": [{"name": "芹菜", "amount": "200g"}, {"name": "香干", "amount": "3块"}, {"name": "红椒丝", "amount": "适量"}, {"name": "蒜末", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["芹菜香干切段切丝", "热油爆香蒜末红椒", "下香干翻炒", "再下芹菜大火快炒1分钟", "加盐"]},
+  {"id": "r157", "name": "清炒南瓜片", "category": "素菜", "time": 10, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第12套", "ingredients": [{"name": "南瓜", "amount": "300g"}, {"name": "葱花", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["南瓜去皮切薄片", "热油下南瓜片翻炒", "加少许水盖焖2分钟至熟", "撒葱花和少许盐"]},
+  {"id": "r158", "name": "蒜蓉菜心", "category": "素菜", "time": 8, "difficulty": "简单", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第12套", "ingredients": [{"name": "广东菜心", "amount": "350g"}, {"name": "蒜末", "amount": "适量"}, {"name": "食用油", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["热油爆香蒜末", "下菜心大火快炒1分钟至断生翠绿", "加盐出锅"]},
+  {"id": "r159", "name": "玉米山药菌菇汤", "category": "汤羹", "time": 35, "difficulty": "中等", "servings": "3-4 人份", "note": "冬季祛湿四菜一汤 · 第12套", "ingredients": [{"name": "甜玉米", "amount": "半根"}, {"name": "铁棍山药", "amount": "100g"}, {"name": "平菇", "amount": "50g"}, {"name": "姜片", "amount": "适量"}, {"name": "盐", "amount": "少许"}], "steps": ["砂锅加水", "下玉米块、山药段、平菇和姜片", "大火煮开转小火炖30分钟", "加少许盐调味"]}
+];
 const SHOP_CATS = ['蔬菜', '水果', '肉蛋', '乳品', '主食', '调味', '其他'];
 const EXPENSE_CATS = [
   { name: '餐饮', emoji: '🍜', color: '#D98E6A' },
@@ -1206,19 +1268,20 @@ function createSeed() {
   const prevYm = shiftMonthKey(ym, -1);
 
   const recipes = [
-    { id: 'r1', name: '番茄鸡蛋面', category: '快手菜', time: 15, difficulty: '简单', servings: '2 人份', note: '先炒蛋再炒番茄，汤会更浓。', ingredients: [{ name: '番茄', amount: '2 个' }, { name: '鸡蛋', amount: '2 个' }, { name: '挂面', amount: '1 把' }, { name: '小葱', amount: '1 根' }], steps: ['番茄切块，鸡蛋加少许盐打散。', '热锅滑炒鸡蛋，凝固后盛出备用。', '原锅炒软番茄，加一碗半热水煮开。', '下面条煮熟，倒回鸡蛋，撒葱花出锅。'] },
-    { id: 'r2', name: '牛油果吐司', category: '早餐', time: 10, difficulty: '简单', servings: '1 人份', note: '吐司烤到微脆，牛油果压成泥。', ingredients: [{ name: '全麦吐司', amount: '2 片' }, { name: '牛油果', amount: '1 个' }, { name: '鸡蛋', amount: '2 个' }, { name: '黑胡椒', amount: '少许' }], steps: ['吐司放入烤箱或平底锅烘到微脆。', '鸡蛋煎成溏心蛋，牛油果压成泥。', '牛油果泥抹在吐司上，放上鸡蛋，撒黑胡椒。'] },
-    { id: 'r3', name: '小米南瓜粥', category: '早餐', time: 30, difficulty: '简单', servings: '2 人份', note: '南瓜切小块，和小米一起下锅更省事。', ingredients: [{ name: '小米', amount: '80 克' }, { name: '南瓜', amount: '200 克' }, { name: '红枣', amount: '4 颗' }, { name: '清水', amount: '800 毫升' }], steps: ['小米淘洗，南瓜去皮切小块，红枣去核。', '全部材料加清水放入小锅。', '大火煮开后转小火 25 分钟，期间搅动防粘底。'] },
+    { id: 'r1', name: '番茄鸡蛋面', category: '主食', time: 15, difficulty: '简单', servings: '2 人份', note: '先炒蛋再炒番茄，汤会更浓。', ingredients: [{ name: '番茄', amount: '2 个' }, { name: '鸡蛋', amount: '2 个' }, { name: '挂面', amount: '1 把' }, { name: '小葱', amount: '1 根' }], steps: ['番茄切块，鸡蛋加少许盐打散。', '热锅滑炒鸡蛋，凝固后盛出备用。', '原锅炒软番茄，加一碗半热水煮开。', '下面条煮熟，倒回鸡蛋，撒葱花出锅。'] },
+    { id: 'r2', name: '牛油果吐司', category: '主食', time: 10, difficulty: '简单', servings: '1 人份', note: '吐司烤到微脆，牛油果压成泥。', ingredients: [{ name: '全麦吐司', amount: '2 片' }, { name: '牛油果', amount: '1 个' }, { name: '鸡蛋', amount: '2 个' }, { name: '黑胡椒', amount: '少许' }], steps: ['吐司放入烤箱或平底锅烘到微脆。', '鸡蛋煎成溏心蛋，牛油果压成泥。', '牛油果泥抹在吐司上，放上鸡蛋，撒黑胡椒。'] },
+    { id: 'r3', name: '小米南瓜粥', category: '主食', time: 30, difficulty: '简单', servings: '2 人份', note: '南瓜切小块，和小米一起下锅更省事。', ingredients: [{ name: '小米', amount: '80 克' }, { name: '南瓜', amount: '200 克' }, { name: '红枣', amount: '4 颗' }, { name: '清水', amount: '800 毫升' }], steps: ['小米淘洗，南瓜去皮切小块，红枣去核。', '全部材料加清水放入小锅。', '大火煮开后转小火 25 分钟，期间搅动防粘底。'] },
     { id: 'r4', name: '照烧鸡腿饭', category: '主食', time: 30, difficulty: '简单', servings: '2 人份', note: '鸡皮朝下先煎出油，酱汁收浓再淋饭。', ingredients: [{ name: '鸡腿', amount: '2 只' }, { name: '米饭', amount: '2 碗' }, { name: '西兰花', amount: '1 颗' }, { name: '生抽', amount: '2 勺' }, { name: '蜂蜜', amount: '1 勺' }], steps: ['鸡腿去骨，用少许盐和料酒腌 10 分钟。', '鸡皮朝下小火煎到金黄，翻面煎熟。', '加生抽、蜂蜜和小半碗水，收汁到浓稠。', '切块铺在米饭上，配焯水西兰花。'] },
-    { id: 'r5', name: '香菇青菜', category: '快手菜', time: 15, difficulty: '简单', servings: '2 人份', note: '大火快炒，青菜才脆嫩。', ingredients: [{ name: '香菇', amount: '6 朵' }, { name: '上海青', amount: '2 颗' }, { name: '蒜', amount: '3 瓣' }, { name: '盐', amount: '少许' }], steps: ['香菇切片，上海青洗净对半切。', '热油爆香蒜末，下香菇炒软。', '放青菜大火翻炒 1 分钟，加盐调味。'] },
+    { id: 'r5', name: '香菇青菜', category: '素菜', time: 15, difficulty: '简单', servings: '2 人份', note: '大火快炒，青菜才脆嫩。', ingredients: [{ name: '香菇', amount: '6 朵' }, { name: '上海青', amount: '2 颗' }, { name: '蒜', amount: '3 瓣' }, { name: '盐', amount: '少许' }], steps: ['香菇切片，上海青洗净对半切。', '热油爆香蒜末，下香菇炒软。', '放青菜大火翻炒 1 分钟，加盐调味。'] },
     { id: 'r6', name: '番茄牛腩', category: '汤羹', time: 60, difficulty: '中等', servings: '3 人份', note: '周末炖一锅，第二天拌面也好吃。', ingredients: [{ name: '牛腩', amount: '500 克' }, { name: '番茄', amount: '3 个' }, { name: '洋葱', amount: '半个' }, { name: '姜', amount: '3 片' }, { name: '番茄膏', amount: '1 勺' }], steps: ['牛腩切块冷水下锅焯水，洗净浮沫。', '炒香洋葱和一半番茄，加番茄膏。', '放入牛腩和热水，小火炖 45 分钟。', '加剩余番茄再炖 10 分钟，加盐调味。'] },
     { id: 'r7', name: '蒜香虾仁意面', category: '主食', time: 25, difficulty: '简单', servings: '2 人份', note: '留一勺煮面水，酱汁更容易挂住。', ingredients: [{ name: '意面', amount: '200 克' }, { name: '虾仁', amount: '200 克' }, { name: '蒜', amount: '4 瓣' }, { name: '橄榄油', amount: '1 勺' }, { name: '黑胡椒', amount: '少许' }], steps: ['意面煮到八分熟，留一勺煮面水。', '橄榄油小火煸香蒜片，下虾仁煎到变色。', '倒入意面和煮面水，翻拌收汁，撒黑胡椒。'] },
-    { id: 'r8', name: '凉拌鸡丝', category: '轻食', time: 20, difficulty: '简单', servings: '2 人份', note: '鸡胸肉煮熟放凉再撕，更嫩。', ingredients: [{ name: '鸡胸肉', amount: '1 块' }, { name: '黄瓜', amount: '1 根' }, { name: '胡萝卜', amount: '半根' }, { name: '香醋', amount: '1 勺' }, { name: '芝麻', amount: '少许' }], steps: ['鸡胸肉加姜片煮熟，放凉后撕成丝。', '黄瓜、胡萝卜切丝。', '所有食材加香醋、生抽、芝麻拌匀。'] },
+    { id: 'r8', name: '凉拌鸡丝', category: '凉菜', time: 20, difficulty: '简单', servings: '2 人份', note: '鸡胸肉煮熟放凉再撕，更嫩。', ingredients: [{ name: '鸡胸肉', amount: '1 块' }, { name: '黄瓜', amount: '1 根' }, { name: '胡萝卜', amount: '半根' }, { name: '香醋', amount: '1 勺' }, { name: '芝麻', amount: '少许' }], steps: ['鸡胸肉加姜片煮熟，放凉后撕成丝。', '黄瓜、胡萝卜切丝。', '所有食材加香醋、生抽、芝麻拌匀。'] },
     { id: 'r9', name: '山药排骨汤', category: '汤羹', time: 50, difficulty: '简单', servings: '3 人份', note: '山药最后二十分钟再放，不会煮化。', ingredients: [{ name: '排骨', amount: '400 克' }, { name: '铁棍山药', amount: '1 根' }, { name: '玉米', amount: '1 根' }, { name: '姜', amount: '3 片' }, { name: '枸杞', amount: '少许' }], steps: ['排骨焯水，山药去皮切段，玉米切块。', '排骨、玉米、姜片加清水煮开。', '小火炖 30 分钟，放山药再炖 20 分钟。', '出锅前撒枸杞和盐。'] },
-    { id: 'r10', name: '酒酿小圆子', category: '甜品', time: 15, difficulty: '简单', servings: '2 人份', note: '小圆子浮起来就熟了，酒酿最后放。', ingredients: [{ name: '酒酿', amount: '1 碗' }, { name: '小圆子', amount: '100 克' }, { name: '枸杞', amount: '少许' }, { name: '冰糖', amount: '5 颗' }], steps: ['水开下小圆子，煮到全部浮起。', '加入酒酿、冰糖和枸杞。', '再煮 1 分钟即可关火。'] },
+    { id: 'r10', name: '酒酿小圆子', category: '主食', time: 15, difficulty: '简单', servings: '2 人份', note: '小圆子浮起来就熟了，酒酿最后放。', ingredients: [{ name: '酒酿', amount: '1 碗' }, { name: '小圆子', amount: '100 克' }, { name: '枸杞', amount: '少许' }, { name: '冰糖', amount: '5 颗' }], steps: ['水开下小圆子，煮到全部浮起。', '加入酒酿、冰糖和枸杞。', '再煮 1 分钟即可关火。'] },
     { id: 'r11', name: '葱油拌面', category: '主食', time: 15, difficulty: '简单', servings: '2 人份', note: '小火慢慢把葱炸到焦黄，最香。', ingredients: [{ name: '挂面', amount: '2 把' }, { name: '小葱', amount: '1 把' }, { name: '生抽', amount: '2 勺' }, { name: '白糖', amount: '半勺' }], steps: ['小葱切段，冷油下锅小火炸到焦黄。', '加生抽、白糖和少许水煮成葱油汁。', '面条煮熟捞出，淋葱油汁拌匀。'] },
-    { id: 'r12', name: '清蒸鲈鱼', category: '快手菜', time: 20, difficulty: '简单', servings: '2 人份', note: '水开后再上锅，蒸八分钟刚刚好。', ingredients: [{ name: '鲈鱼', amount: '1 条' }, { name: '姜', amount: '4 片' }, { name: '小葱', amount: '2 根' }, { name: '蒸鱼豉油', amount: '2 勺' }], steps: ['鲈鱼处理干净，两面划刀，放姜片。', '水开后上锅蒸 8 分钟，倒掉盘中汁水。', '铺葱丝，淋蒸鱼豉油，再浇一勺热油。'] }
+    { id: 'r12', name: '清蒸鲈鱼', category: '荤菜', time: 20, difficulty: '简单', servings: '3-4 人份', note: '冬季祛湿四菜一汤 · 第01套｜水开后再上锅，蒸八分钟刚刚好。', ingredients: [{ name: '鲈鱼', amount: '1 条（约500g）' }, { name: '姜丝', amount: '适量' }, { name: '葱丝', amount: '适量' }, { name: '蒸鱼豉油', amount: '适量' }, { name: '食用油', amount: '适量' }, { name: '盐', amount: '少许' }], steps: ['鱼身抹少许盐，铺上姜丝', '水开大火蒸8分钟，倒掉盘中腥水', '撒上葱丝，淋热油和蒸鱼豉油'] }
   ];
+  recipes.push(...NEW_RECIPES.map(r => JSON.parse(JSON.stringify(r))));
 
   const weekMenu = {
     0: { breakfast: ['r3', 'r2'], dinner: ['r6', 'r5', 'r4'] },
@@ -1368,6 +1431,10 @@ function createSeed() {
 
   return {
     version: APP_VERSION,
+    recipePack1: true,
+    recipePack2: true,
+    recipePack3: true,
+    recipePack4: true,
     budgets: { [ym]: DEFAULT_BUDGET, [prevYm]: 4500 },
     recipes, weekMenu, shopping, ledger: { records }, chores, bills, fridge, wellness, items, restockNotes, moments,
     tiny: { date: ts, items: [
@@ -1382,6 +1449,10 @@ function createEmptyState() {
   const ts = todayStr();
   return {
     version: APP_VERSION,
+    recipePack1: true,
+    recipePack2: true,
+    recipePack3: true,
+    recipePack4: true,
     budgets: { [currentMonthKey()]: DEFAULT_BUDGET },
     recipes: [],
     weekMenu: {},
@@ -1416,6 +1487,38 @@ function normalizeState(s) {
   const ts = todayStr();
   s.budgets = s.budgets && typeof s.budgets === 'object' ? s.budgets : {};
   s.recipes = Array.isArray(s.recipes) ? s.recipes : [];
+  if (!s.recipePack1) {
+    if (s.recipes.length) {
+      const names = new Set(s.recipes.map(r => r.name));
+      NEW_RECIPES.forEach(r => { if (!names.has(r.name)) s.recipes.push(JSON.parse(JSON.stringify(r))); });
+    }
+    s.recipePack1 = true;
+  }
+  if (!s.recipePack2) {
+    const catMap = { r1: '主食', r5: '素菜', r8: '凉菜', r12: '荤菜', ...Object.fromEntries(NEW_RECIPES.map(r => [r.id, r.category])) };
+    s.recipes.forEach(r => { if (r && catMap[r.id]) r.category = catMap[r.id]; });
+    s.recipePack2 = true;
+  }
+  if (!s.recipePack3) {
+    s.recipes.forEach(r => { if (r && (r.category === '早餐' || r.category === '甜品')) r.category = '主食'; });
+    s.recipePack3 = true;
+  }
+  if (!s.recipePack4) {
+    const detailMap = Object.fromEntries(NEW_RECIPES.map(r => [r.id, r]));
+    s.recipes.forEach(r => {
+      if (!r) return;
+      if (r.id === 'r12') {
+        r.servings = '3-4 人份';
+        r.ingredients = [{ name: '鲈鱼', amount: '1 条（约500g）' }, { name: '姜丝', amount: '适量' }, { name: '葱丝', amount: '适量' }, { name: '蒸鱼豉油', amount: '适量' }, { name: '食用油', amount: '适量' }, { name: '盐', amount: '少许' }];
+        r.steps = ['鱼身抹少许盐，铺上姜丝', '水开大火蒸8分钟，倒掉盘中腥水', '撒上葱丝，淋热油和蒸鱼豉油'];
+        if (!String(r.note || '').includes('第01套')) r.note = '冬季祛湿四菜一汤 · 第01套' + (r.note ? '｜' + r.note : '');
+      } else if (detailMap[r.id]) {
+        r.ingredients = detailMap[r.id].ingredients.map(x => ({ ...x }));
+        r.steps = [...detailMap[r.id].steps];
+      }
+    });
+    s.recipePack4 = true;
+  }
   s.weekMenu = s.weekMenu && typeof s.weekMenu === 'object' ? s.weekMenu : {};
   Object.keys(s.weekMenu).forEach(k => {
     const day = s.weekMenu[k];
@@ -1892,7 +1995,7 @@ function renderRecipeCards() {
   }).join('');
 }
 function renderRecipesTab() {
-  const cats = ['全部', ...RECIPE_CATS];
+  const cats = ['全部', ...RECIPE_CATS.filter(c => c === ui.recipeCat || state.recipes.some(r => r.category === c))];
   return `<div class="toolbar"><div class="search-box">${icon('search')}<input class="input" id="recipeSearch" type="search" placeholder="搜菜名或食材，比如“番茄”" value="${esc(ui.recipeSearch)}" aria-label="搜索菜谱"></div><span class="muted" id="recipeCount">共 ${state.recipes.length} 道菜谱</span></div><div class="chip-row" id="recipeChips" role="group" aria-label="菜谱分类">${cats.map(c => `<button type="button" class="chip${ui.recipeCat === c ? ' active' : ''}" data-action="recipe-filter" data-cat="${esc(c)}">${c === '全部' ? '全部' : `${RECIPE_EMOJI[c] || ''} ${c}`}</button>`).join('')}</div><div class="recipe-grid" id="recipeGrid">${renderRecipeCards()}</div><div id="recipeNoResult" hidden>${emptyState('🔍', '没有找到这道菜', '换个关键词，或者把这道新菜记进菜谱吧。')}</div>`;
 }
 function renderShoppingTab() {
